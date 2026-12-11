@@ -10,7 +10,7 @@ export default function ServicesPage() {
     <>
       <Seo
         title="Technology Expertise | Varun Systems"
-        description="Explore IT products and supply, maintenance, AMC, networking, CCTV, cloud, server, facility and other services from Varun Systems."
+        description="Explore IT products and supply, maintenance, AMC, networking, CCTV, cloud, server, manpower and other services from Varun Systems."
       />
       <section className="page-hero page-hero--simple page-hero--expertise">
         <div className="container page-hero__inner">
@@ -22,19 +22,15 @@ export default function ServicesPage() {
               services documented in the Varun Systems company profile.
             </p>
           </div>
-          <div className="service-page-visual" aria-hidden="true">
-            <div className="service-page-visual__core">
-              <span className="service-page-visual__ring" />
-              <span className="service-page-visual__ring service-page-visual__ring--two" />
-              <span className="service-page-visual__diamond" />
-              <span className="service-page-visual__label">Technology</span>
-            </div>
-            <div className="service-page-visual__nodes">
-              <span>Supply</span>
-              <span>Support</span>
-              <span>Infrastructure</span>
-            </div>
-          </div>
+          <figure className="service-page-visual">
+            <img
+              src="/images/server-rack.webp"
+              alt="Server racks in a modern data center"
+              width="1600"
+              height="1067"
+            />
+            <figcaption>Technology and infrastructure</figcaption>
+          </figure>
         </div>
         <span className="page-hero__shape page-hero__shape--one" aria-hidden="true" />
         <span className="page-hero__shape page-hero__shape--two" aria-hidden="true" />

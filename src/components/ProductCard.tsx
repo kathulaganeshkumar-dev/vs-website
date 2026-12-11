@@ -19,7 +19,6 @@ export default function ProductCard({
       <div className="product-card__content">
         <h3>{product.name}</h3>
         <p>{product.description}</p>
-        <span className="text-link">Enquire about this product</span>
       </div>
     </Link>
   );

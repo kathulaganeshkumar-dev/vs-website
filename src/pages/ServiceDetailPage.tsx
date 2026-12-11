@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router";
 import Carousel from "../components/Carousel";
 import Seo from "../components/Seo";
-import { serviceImage } from "../data/media";
+import { serviceCapabilityImage, serviceImage } from "../data/media";
 import { getService, services } from "../data/services";
 
 export default function ServiceDetailPage() {
@@ -10,22 +10,6 @@ export default function ServiceDetailPage() {
   const service = getService(slug);
 
   if (!service) return <Navigate to="/not-found" replace />;
-  if (slug === "network-installation-and-maintenance" || slug === "networking-solutions") {
-    return <Navigate to={`/services/${service.slug}`} replace />;
-  }
-  if (slug === "fire-alarm-and-pa-systems") {
-    return <Navigate to={`/services/${service.slug}`} replace />;
-  }
-  if (slug === "printer-copier-ups-services") {
-    return <Navigate to={`/services/${service.slug}`} replace />;
-  }
-  if (
-    slug === "computer-maintenance-and-repair" ||
-    slug === "annual-maintenance-contracts" ||
-    slug === "data-center-and-power-solutions"
-  ) {
-    return <Navigate to={`/services/${service.slug}`} replace />;
-  }
 
   const imageAlt = `${service.title} service`;
 
@@ -42,6 +26,7 @@ export default function ServiceDetailPage() {
               <ArrowLeft size={16} aria-hidden="true" />
               All expertise
             </Link>
+            <p className="eyebrow">Expertise overview</p>
             <h1>{service.title}</h1>
             <p>{service.introduction}</p>
           </div>
@@ -62,10 +47,10 @@ export default function ServiceDetailPage() {
               Equipment selection, coverage and delivery requirements can be
               defined with Varun Systems for your organization.
             </p>
-            <Carousel label={`Scope and capabilities for ${service.title}`} autoPlayMs={9800}>
+            <Carousel label={`Scope and capabilities for ${service.title}`} autoPlayMs={4000}>
               {service.capabilities.map((capability) => (
                 <article className="scope-slide" key={capability}>
-                  <img src={serviceImage(service)} alt="" loading="lazy" />
+                  <img src={serviceCapabilityImage(service, capability)} alt="" loading="lazy" />
                   <div className="scope-slide__content">
                     <h3>{capability}</h3>
                   </div>
@@ -87,15 +72,17 @@ export default function ServiceDetailPage() {
               View all expertise <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <Carousel label="Related expertise" autoPlayMs={9800}>
+          <Carousel label="Related expertise" autoPlayMs={4000}>
             {services.filter((item) => item.slug !== service.slug).slice(0, 6).map((item) => (
               <Link className="related-service-card" key={item.slug} to={`/services/${item.slug}`}>
-                <img src={serviceImage(item)} alt="" loading="lazy" />
+                <div className="related-service-card__visual">
+                  <img src={serviceImage(item)} alt="" loading="lazy" />
+                  <span>{item.shortTitle}</span>
+                </div>
                 <div className="related-service-card__content">
-                  <span>{item.title}</span>
+                  <h3>{item.title}</h3>
                   <p>{item.description}</p>
                 </div>
-                <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             ))}
           </Carousel>

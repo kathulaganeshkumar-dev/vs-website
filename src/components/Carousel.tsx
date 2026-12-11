@@ -8,8 +8,8 @@ type CarouselProps = {
   autoPlayMs?: number;
 };
 
-export default function Carousel({ label, children, autoPlayMs: _autoPlayMs }: CarouselProps) {
-  const autoPlayMs = 4000;
+export default function Carousel({ label, children, autoPlayMs }: CarouselProps) {
+  const autoplayIntervalMs = autoPlayMs ?? 4000;
   const location = useLocation();
   const carouselRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -49,6 +49,8 @@ export default function Carousel({ label, children, autoPlayMs: _autoPlayMs }: C
     const lastOriginal = cloneCount + children.length - 1;
     const next = nearest + direction;
     const target = Math.max(0, Math.min(slides.length - 1, next));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (wrapTimerRef.current !== undefined) window.clearTimeout(wrapTimerRef.current);
     if (animationFrameRef.current !== undefined) {
       window.cancelAnimationFrame(animationFrameRef.current);
@@ -57,7 +59,7 @@ export default function Carousel({ label, children, autoPlayMs: _autoPlayMs }: C
 
     const from = track.scrollLeft;
     const to = slides[target].offsetLeft;
-    if (Math.abs(to - from) < 1) {
+    if (reducedMotion || Math.abs(to - from) < 1) {
       track.scrollLeft = to;
     } else {
       const startedAt = performance.now();
@@ -80,7 +82,11 @@ export default function Carousel({ label, children, autoPlayMs: _autoPlayMs }: C
     const wrapsForward = cloneCount > 0 && next > lastOriginal;
     const wrapsBackward = cloneCount > 0 && next < firstOriginal;
     if (wrapsForward || wrapsBackward) {
-      wrapTimerRef.current = window.setTimeout(() => normalizePosition(track), 1200);
+      if (reducedMotion) {
+        normalizePosition(track);
+      } else {
+        wrapTimerRef.current = window.setTimeout(() => normalizePosition(track), 1200);
+      }
     }
   }, [children.length, cloneCount, normalizePosition]);
 
@@ -103,7 +109,7 @@ export default function Carousel({ label, children, autoPlayMs: _autoPlayMs }: C
 
   useEffect(() => {
     const carousel = carouselRef.current;
-    if (!carousel || !autoPlayMs || children.length < 2) return;
+    if (!carousel || children.length < 2) return;
     if (typeof IntersectionObserver === "undefined") {
       setIsVisible(true);
       return;
@@ -113,20 +119,20 @@ export default function Carousel({ label, children, autoPlayMs: _autoPlayMs }: C
     }, { threshold: 0.15 });
     observer.observe(carousel);
     return () => observer.disconnect();
-  }, [autoPlayMs, children.length]);
+  }, [autoplayIntervalMs, children.length]);
 
   useEffect(() => {
     if (
-      !autoPlayMs ||
+      !autoplayIntervalMs ||
       !isVisible ||
       hasKeyboardFocus ||
       children.length < 2
     ) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) move(1);
-    }, autoPlayMs);
+    }, autoplayIntervalMs);
     return () => window.clearInterval(timer);
-  }, [autoPlayMs, children.length, hasKeyboardFocus, isVisible, move]);
+  }, [autoplayIntervalMs, children.length, hasKeyboardFocus, isVisible, move]);
 
   useEffect(() => () => {
     if (wrapTimerRef.current !== undefined) window.clearTimeout(wrapTimerRef.current);
@@ -158,20 +164,6 @@ export default function Carousel({ label, children, autoPlayMs: _autoPlayMs }: C
         }
       }}
     >
-      <div className="carousel__track" ref={trackRef}>
-        {slides.map(({ child, key, clone }) => (
-          <div
-            className="carousel__slide"
-            key={key}
-            role="group"
-            aria-roledescription="slide"
-            aria-hidden={clone || undefined}
-            inert={clone || undefined}
-          >
-            {child}
-          </div>
-        ))}
-      </div>
       <div className="carousel__arrows">
         <button className="carousel__control" type="button" onClick={() => move(-1)} aria-label={`Previous ${label} slide`}>
           <ArrowLeft size={18} aria-hidden="true" />
@@ -179,6 +171,21 @@ export default function Carousel({ label, children, autoPlayMs: _autoPlayMs }: C
         <button className="carousel__control" type="button" onClick={() => move(1)} aria-label={`Next ${label} slide`}>
           <ArrowRight size={18} aria-hidden="true" />
         </button>
+      </div>
+      <div className="carousel__track" ref={trackRef}>
+        {slides.map(({ child, index, key, clone }) => (
+          <div
+            className="carousel__slide"
+            key={key}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${children.length}`}
+            aria-hidden={clone || undefined}
+            inert={clone || undefined}
+          >
+            {child}
+          </div>
+        ))}
       </div>
     </div>
   );

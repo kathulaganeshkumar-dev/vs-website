@@ -1,6 +1,6 @@
-import { Link } from "react-router";
 import type { Service } from "../data/services";
 import { serviceImage } from "../data/media";
+import { Link } from "react-router";
 
 export default function ServiceCard({ service }: { service: Service }) {
   return (

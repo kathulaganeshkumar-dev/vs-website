@@ -42,7 +42,7 @@ export default function IndustriesPage() {
               manufacturing, logistics and other service environments.
             </p>
           </div>
-          <Carousel label="Industry sectors" autoPlayMs={10400}>
+          <Carousel label="Industry sectors" autoPlayMs={4000}>
             {industries.map((group) => {
               const anchor = group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
               return (
@@ -54,9 +54,7 @@ export default function IndustriesPage() {
                   <p>{group.description}</p>
                   <ul>
                     {group.sectors.map((sector) => (
-                      <li key={sector}>
-                        <span>{sector}</span>
-                      </li>
+                      <li key={sector}>{sector}</li>
                     ))}
                   </ul>
                 </article>

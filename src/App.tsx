@@ -34,7 +34,7 @@ function RouteEffects() {
       "/services": {
         title: "Technology Expertise | Varun Systems",
         description:
-          "Explore IT products and supply, maintenance, AMC, networking, CCTV, cloud, server, facility and other services from Varun Systems.",
+          "Explore IT products and supply, maintenance, AMC, networking, CCTV, cloud, server, manpower and other services from Varun Systems.",
       },
       "/products": {
         title: "IT Products Catalogue | Varun Systems",

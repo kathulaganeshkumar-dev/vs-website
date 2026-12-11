@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Cable,
   Mail,
   MapPin,
   Phone,
@@ -10,11 +9,11 @@ import { Link } from "react-router";
 import IndustryCard from "../components/IndustryCard";
 import ProductCard from "../components/ProductCard";
 import Carousel from "../components/Carousel";
+import BrandLogoMarquee from "../components/BrandLogoMarquee";
 import SectionHeading from "../components/SectionHeading";
 import ServiceCard from "../components/ServiceCard";
 import Seo from "../components/Seo";
 import { company } from "../data/company";
-import { brandLogos } from "../data/brands";
 import { industries } from "../data/industries";
 import { products } from "../data/products";
 import { services } from "../data/services";
@@ -40,6 +39,11 @@ const strengths = [
     copy: "The company profile identifies public administration, education, healthcare, corporate, manufacturing and service-sector requirements.",
     image: "/images/team-workspace.webp",
   },
+  {
+    title: "Operational services beyond IT",
+    copy: "Manpower supply complements the technology portfolio for organizations coordinating workforce needs.",
+    image: "/images/manpower-workers.webp",
+  },
 ];
 
 export default function HomePage() {
@@ -64,44 +68,17 @@ export default function HomePage() {
         </div>
         <div className="container hero__inner">
           <div className="hero__copy">
-            <p className="eyebrow">
-              <span className="eyebrow__dot" aria-hidden="true" />
-              Technology for the way organizations work
-            </p>
             <h1>Powering Businesses with End-to-End Technology Solutions</h1>
             <p className="hero__lead">
               Delivering professional IT infrastructure, technology products,
               maintenance, networking, and enterprise support solutions to
               organizations across diverse industries.
             </p>
-            <div className="hero__footnote">
-              <Cable size={17} strokeWidth={1.6} aria-hidden="true" />
-              <span>Technology delivery · Infrastructure · Lifecycle support</span>
-            </div>
-          </div>
-        </div>
-        <div
-          className="hero-brand-marquee"
-          role="region"
-          aria-label="Technology brand partners"
-        >
-          <div className="hero-brand-marquee__track">
-            {[0, 1].map((copy) => (
-              <ul
-                className="hero-brand-marquee__group"
-                key={copy}
-                aria-hidden={copy === 1 || undefined}
-              >
-                {brandLogos.map((brand) => (
-                  <li className="hero-brand-marquee__item" key={`${copy}-${brand.name}`}>
-                    <img src={brand.image} alt={brand.name} loading="lazy" />
-                  </li>
-                ))}
-              </ul>
-            ))}
           </div>
         </div>
       </section>
+
+      <BrandLogoMarquee />
 
       <section className="intro-section section-pad">
         <div className="container intro-section__grid">
@@ -131,7 +108,7 @@ export default function HomePage() {
               body="Explore technology supply, infrastructure and operational support capabilities for organizational environments."
             />
           </div>
-          <Carousel label="Our expertise" autoPlayMs={5000}>
+          <Carousel label="Our expertise" autoPlayMs={4000}>
             {services.map((service) => <ServiceCard key={service.slug} service={service} />)}
           </Carousel>
         </div>
@@ -149,7 +126,7 @@ export default function HomePage() {
               Our Products <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <Carousel label="Our products" autoPlayMs={5000}>
+          <Carousel label="Our products" autoPlayMs={4000}>
             {products.map((product) => <ProductCard key={product.slug} product={product} />)}
           </Carousel>
         </div>
@@ -164,7 +141,7 @@ export default function HomePage() {
               body="The company profile lists a broad range of public, private and service-sector environments."
             />
           </div>
-          <Carousel label="Industries served" autoPlayMs={5000}>
+          <Carousel label="Industries served" autoPlayMs={4000}>
             {industries.map((group) => <IndustryCard key={group.title} group={group} />)}
           </Carousel>
         </div>
@@ -185,7 +162,7 @@ export default function HomePage() {
               Read the company profile <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <Carousel label="Why Varun Systems" autoPlayMs={10000}>
+          <Carousel label="Why Varun Systems" autoPlayMs={4000}>
             {strengths.map((item) => (
               <article className="strength-card" key={item.title}>
                 <div className="strength-card__visual">
