@@ -91,7 +91,10 @@ export default function ServiceDetailPage() {
             {services.filter((item) => item.slug !== service.slug).slice(0, 6).map((item) => (
               <Link className="related-service-card" key={item.slug} to={`/services/${item.slug}`}>
                 <img src={serviceImage(item)} alt="" loading="lazy" />
-                <span>{item.shortTitle}</span>
+                <div className="related-service-card__content">
+                  <span>{item.title}</span>
+                  <p>{item.description}</p>
+                </div>
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             ))}

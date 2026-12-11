@@ -8,9 +8,9 @@ import { industries } from "../data/industries";
 import { services } from "../data/services";
 
 const capabilities = [
-  { title: "Product supply", description: "Computing, print, power, network and interactive equipment for organizational environments.", image: "/images/hero-workspace.webp", icon: Server },
-  { title: "Technical services", description: "Computer maintenance, repair, upgrades and remote support for business equipment.", image: "/images/copier-support.webp", icon: Wrench },
-  { title: "Infrastructure", description: "Networking, servers, storage, cloud and security systems across connected environments.", image: "/images/network-support.webp", icon: Network },
+  { title: "Product supply", description: "Computing, print, power, network and interactive equipment for organizational environments.", image: "/images/hero-workspace.webp", icon: Server, slug: "it-products-and-supply" },
+  { title: "Technical services", description: "Computer maintenance, repair, upgrades and remote support for business equipment.", image: "/images/copier-support.webp", icon: Wrench, slug: "computer-maintenance-and-amc" },
+  { title: "Infrastructure", description: "Networking, servers, storage, cloud and security systems across connected environments.", image: "/images/network-support.webp", icon: Network, slug: "network-installation-and-networking-solutions" },
 ];
 
 const trustedClients = [
@@ -128,14 +128,14 @@ export default function AboutPage() {
             body="Varun Systems combines technology supply, technical services and operational support to address organizational requirements."
           />
           <Carousel label="Business capabilities" autoPlayMs={10000}>
-            {capabilities.map(({ title, description, image }) => (
-              <article className="capability-slide" key={title}>
+            {capabilities.map(({ title, description, image, slug }) => (
+              <Link className="capability-slide" key={title} to={`/services/${slug}`}>
                 <img src={image} alt="" loading="lazy" />
                 <div className="capability-slide__content">
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </div>
-              </article>
+              </Link>
             ))}
           </Carousel>
         </div>

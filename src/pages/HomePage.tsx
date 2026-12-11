@@ -62,7 +62,6 @@ export default function HomePage() {
             <source src="/videos/varun-systems-overview.webm" type="video/webm" />
           </video>
         </div>
-        <div className="hero-grid" aria-hidden="true" />
         <div className="container hero__inner">
           <div className="hero__copy">
             <p className="eyebrow">

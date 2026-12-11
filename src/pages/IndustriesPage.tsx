@@ -44,8 +44,9 @@ export default function IndustriesPage() {
           </div>
           <Carousel label="Industry sectors" autoPlayMs={10400}>
             {industries.map((group) => {
+              const anchor = group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
               return (
-                <article className="industry-detail-card" key={group.title}>
+                <article className="industry-detail-card" id={anchor} key={group.title}>
                   <div className="industry-detail-card__visual">
                     <img src={industryImage(group)} alt="" loading="lazy" />
                   </div>

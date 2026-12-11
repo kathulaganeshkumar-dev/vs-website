@@ -8,24 +8,19 @@ export default function ProductCard({
   product: Product;
 }) {
   return (
-    <article className="product-card">
-      <Link
-        className="product-card__visual"
-        to={`/contact?type=Product%20Enquiry&category=${encodeURIComponent(product.name)}&subject=${encodeURIComponent(`Product enquiry: ${product.name}`)}`}
-        aria-label={`Enquire about ${product.name}`}
-      >
+    <Link
+      className="product-card"
+      to={`/contact?type=Product%20Enquiry&category=${encodeURIComponent(product.name)}&subject=${encodeURIComponent(`Product enquiry: ${product.name}`)}`}
+      aria-label={`Enquire about ${product.name}`}
+    >
+      <div className="product-card__visual">
         <img src={productImage(product)} alt="" loading="lazy" />
-      </Link>
+      </div>
       <div className="product-card__content">
         <h3>{product.name}</h3>
         <p>{product.description}</p>
-        <Link
-          className="text-link"
-          to={`/contact?type=Product%20Enquiry&category=${encodeURIComponent(product.name)}&subject=${encodeURIComponent(`Product enquiry: ${product.name}`)}`}
-        >
-          Enquire about this product
-        </Link>
+        <span className="text-link">Enquire about this product</span>
       </div>
-    </article>
+    </Link>
   );
 }

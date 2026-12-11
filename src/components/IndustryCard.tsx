@@ -1,11 +1,12 @@
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import type { IndustryGroup } from "../data/industries";
 import { industryImage } from "../data/media";
 
 export default function IndustryCard({ group }: { group: IndustryGroup }) {
+  const anchor = group.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
   return (
-    <article className="industry-card">
+    <Link className="industry-card" to={`/industries#${anchor}`}>
       <div className="industry-card__visual">
         <img src={industryImage(group)} alt={`${group.title} sector`} loading="lazy" />
       </div>
@@ -16,9 +17,7 @@ export default function IndustryCard({ group }: { group: IndustryGroup }) {
           <li key={sector}>{sector}</li>
         ))}
       </ul>
-      <Link className="text-link" to="/industries">
-        Explore sectors <ArrowUpRight size={16} aria-hidden="true" />
-      </Link>
-    </article>
+      <span className="text-link">Explore sectors</span>
+    </Link>
   );
 }
