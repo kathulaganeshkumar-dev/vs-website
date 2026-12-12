@@ -14,5 +14,5 @@
   - Security headers (`Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`) confirmed via `curl -sI https://vs-website-gamma.vercel.app/`.
   - `22/22` routes verified (`0` console errors, `0` page errors, `0` HTTP `>=400` responses, `1` `<meta name="description">`, `noindex, nofollow` on 404).
   - Contact hero non-overlap confirmed live at `320×700`, `390×844`, `768×1024`, and `1440×900`.
-  - Footer `6/6` expertise links, Products `Security` filter (`7`), Fire Alarm image (`/images/fire-alarm-systems.webp`), Service Detail CTA prefill, EnquiryForm draft, Hero video Pause/Play toggle, and live `/services` transfer weight (`2,321 KB`, down from `11,392 KB`) confirmed.
+  - Footer `6/6` expertise links, Products `Security` filter (`7`), Fire Alarm image (`/images/fire-alarm-systems.webp`), Service Detail CTA prefill, EnquiryForm draft, autoplay hero video (without pause overlay), and live `/services` transfer weight (`2,321 KB`, down from `11,392 KB`) confirmed.
 - **Domain Advisory (`www.varunsystems.in`):** Currently resolves to an Apache server returning `HTTP/1.1 403 Forbidden`. Until DNS/domain routing is pointed to Vercel, canonical/sitemap/robots references target `https://vs-website-gamma.vercel.app`.

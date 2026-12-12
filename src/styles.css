@@ -3547,17 +3547,9 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brand-marquee__viewport {
-    overflow-x: auto;
-    mask-image: none;
-  }
-
   .brand-marquee__track {
-    animation: none !important;
-  }
-
-  .brand-marquee__set[aria-hidden="true"] {
-    display: none;
+    animation-duration: 90s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 

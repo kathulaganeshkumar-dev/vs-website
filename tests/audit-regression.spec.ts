@@ -219,19 +219,36 @@ test("contact hero never overlaps H1 across mobile, tablet, and desktop viewport
   }
 });
 
-test("hero video toggle and reduced motion preferences work cleanly", async ({ page }) => {
+test("hero video autoplays without pause overlay and brand marquee scrolls without scrollbar", async ({
+  page,
+}) => {
   await page.goto("/");
-  const toggle = page.locator(".hero__video-toggle");
-  await expect(toggle).toContainText("Pause video");
-  await toggle.click();
-  await expect(toggle).toContainText("Play video");
-  expect(await page.locator("video").evaluate((v) => v.paused)).toBe(true);
+  await expect(page.locator(".hero__video-toggle")).toHaveCount(0);
+  const videoProps = await page.locator("video").evaluate((v) => ({
+    autoplay: v.autoplay,
+    muted: v.muted,
+    loop: v.loop,
+    playsInline: v.playsInline,
+  }));
+  expect(videoProps).toEqual({
+    autoplay: true,
+    muted: true,
+    loop: true,
+    playsInline: true,
+  });
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
-  expect(await page.locator("video").evaluate((v) => v.paused)).toBe(true);
-  const animName = await page
-    .locator(".brand-marquee__track")
-    .evaluate((el) => getComputedStyle(el).animationName);
-  expect(animName).toBe("none");
+  const marqueeState = await page.evaluate(() => {
+    const viewport = document.querySelector(".brand-marquee__viewport")!;
+    const track = document.querySelector(".brand-marquee__track")!;
+    return {
+      overflowX: getComputedStyle(viewport).overflowX,
+      animation: getComputedStyle(track).animation,
+      hasScrollbar: viewport.scrollWidth > viewport.clientWidth && getComputedStyle(viewport).overflowX !== "hidden",
+    };
+  });
+  expect(marqueeState.overflowX).toBe("hidden");
+  expect(marqueeState.hasScrollbar).toBe(false);
+  expect(marqueeState.animation).toContain("90s linear infinite");
 });

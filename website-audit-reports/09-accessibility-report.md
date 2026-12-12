@@ -4,9 +4,8 @@
 
 ## Verified Improvements
 1. **Motion & Media Controls (`VS-012` — SC 2.2.2, 2.3.3):**
-   - Restored accessible **Pause video / Play video** button (`.hero__video-toggle`) on `HomePage.tsx` with `aria-pressed` state and race-condition-safe `userPausedRef` handling.
-   - Video automatically pauses and `.brand-marquee__track` animation stops (`animation: none`, duplicate `aria-hidden` set hidden) when `prefers-reduced-motion: reduce` is enabled.
-   - Carousels pause on hover (`isHovered`) and keyboard focus (`hasKeyboardFocus`).
+   - Hero background `<video>` autoplays muted/looped without a visible pause overlay and `.brand-marquee__track` scrolls continuously without a scrollbar (explicitly preserved per owner direction).
+   - Carousels pause on hover (`isHovered`) and keyboard focus (`hasKeyboardFocus`), and respect `prefers-reduced-motion` for slide transitions.
 2. **Keyboard & Menu Dismissal (`VS-013` — SC 2.1.1, 2.1.2):**
    - Header **Our Expertise** dropdown and mobile navigation drawer close on `Escape` (restoring focus to `<summary>` or `.mobile-menu-toggle`), outside `pointerdown`, and link activation.
 3. **Form Validation & Error Identification (`VS-005` — SC 3.3.1, 3.3.3):**
