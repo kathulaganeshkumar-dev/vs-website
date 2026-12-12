@@ -11,22 +11,14 @@ export default function ProductsPage() {
         description="Browse computers, servers, printers, UPS systems, network equipment, surveillance systems and more."
       />
       <section className="page-hero page-hero--simple page-hero--products">
-        <div className="container page-hero__inner page-hero__inner--catalogue">
+        <div className="container page-hero__inner">
           <div className="page-hero__copy">
-            <p className="eyebrow">Products catalogue</p>
             <h1>Explore the technology your organization relies on.</h1>
             <p>
               Browse product categories listed by Varun Systems and send an
               enquiry about the equipment you need.
             </p>
           </div>
-          <figure className="catalogue-hero-mosaic" aria-hidden="true">
-            <img className="catalogue-hero-mosaic__laptop" src="/images/hero-workspace.webp" alt="" />
-            <img className="catalogue-hero-mosaic__print" src="/images/copier-support.webp" alt="" />
-            <img className="catalogue-hero-mosaic__network" src="/images/network-support.webp" alt="" />
-            <img className="catalogue-hero-mosaic__security" src="/images/cctv-systems.webp" alt="" />
-            <img className="catalogue-hero-mosaic__power" src="/images/fire-alarm-systems.webp" alt="" />
-          </figure>
         </div>
         <span className="page-hero__shape page-hero__shape--one" aria-hidden="true" />
       </section>

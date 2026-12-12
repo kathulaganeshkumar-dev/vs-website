@@ -5,7 +5,6 @@ import IndustryCard from "../components/IndustryCard";
 import SectionHeading from "../components/SectionHeading";
 import Seo from "../components/Seo";
 import { industries } from "../data/industries";
-import { services } from "../data/services";
 
 const capabilities = [
   { title: "Product supply", description: "Computing, print, power, network and interactive equipment for organizational environments.", image: "/images/hero-workspace.webp", service: "it-products-and-supply" },
@@ -32,16 +31,14 @@ export default function AboutPage() {
           </div>
           <figure className="page-hero__image">
             <img
-              src="/images/team-workspace.webp"
-              alt="Colleagues collaborating around computers in an office"
-              width="1128"
-              height="693"
+              src="/images/it-operations-support.png"
+              alt="IT operations team monitoring business systems in a server support center"
+              width="1536"
+              height="1024"
               fetchPriority="high"
             />
           </figure>
         </div>
-        <span className="page-hero__shape page-hero__shape--one" aria-hidden="true" />
-        <span className="page-hero__shape page-hero__shape--two" aria-hidden="true" />
       </section>
 
       <section className="about-story section-pad">
@@ -130,8 +127,8 @@ export default function AboutPage() {
               infrastructure support, our approach is aligned to each
               organization’s operational context.
             </p>
-            <Link className="text-link" to={`/services/${services[3].slug}`}>
-              Explore maintenance support <ArrowUpRight size={16} aria-hidden="true" />
+            <Link className="text-link" to="/services">
+              Our expertise <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>

@@ -15,7 +15,6 @@ export default function ServicesPage() {
       <section className="page-hero page-hero--simple page-hero--expertise">
         <div className="container page-hero__inner">
           <div className="page-hero__copy">
-            <p className="eyebrow">Our Expertise</p>
             <h1>Technology expertise for day-to-day operations and infrastructure.</h1>
             <p>
               Explore the IT products, technical support and enterprise
@@ -24,12 +23,11 @@ export default function ServicesPage() {
           </div>
           <figure className="service-page-visual">
             <img
-              src="/images/server-rack.webp"
-              alt="Server racks in a modern data center"
-              width="1600"
-              height="1067"
+              src="/images/expertise-server-technician.png"
+              alt="IT technician servicing server equipment in an office data center"
+              width="1344"
+              height="768"
             />
-            <figcaption>Technology and infrastructure</figcaption>
           </figure>
         </div>
         <span className="page-hero__shape page-hero__shape--one" aria-hidden="true" />
@@ -39,7 +37,6 @@ export default function ServicesPage() {
       <section className="services-section section-pad">
         <div className="container">
           <SectionHeading
-            eyebrow="Expertise directory"
             title="Explore our areas of expertise."
             body="Each service page describes the capabilities listed in the company profile. Actual scope can be discussed for your organization’s requirements."
           />

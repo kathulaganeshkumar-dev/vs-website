@@ -11,7 +11,19 @@ export default function ServiceDetailPage() {
 
   if (!service) return <Navigate to="/not-found" replace />;
 
-  const imageAlt = `${service.title} service`;
+  const imageAlt = service.slug === "annual-maintenance-contracts"
+    ? "Technicians inspecting and repairing computer hardware in a workshop"
+    : service.slug === "networking-solutions"
+      ? "Technicians testing wireless access point and network equipment"
+      : service.slug === "cctv-and-surveillance"
+        ? "Technicians installing and configuring CCTV surveillance cameras"
+        : service.slug === "biometric-attendance-and-access-control"
+          ? "Technicians installing biometric attendance and access control equipment"
+          : service.slug === "cloud-managed-services"
+            ? "Cloud managed services diagram showing benefits and capabilities"
+          : service.slug === "enterprise-av-and-collaboration"
+            ? "Technicians setting up an enterprise meeting room and video collaboration display"
+    : `${service.title} service`;
 
   return (
     <>
@@ -26,13 +38,11 @@ export default function ServiceDetailPage() {
               <ArrowLeft size={16} aria-hidden="true" />
               All expertise
             </Link>
-            <p className="eyebrow">Expertise overview</p>
             <h1>{service.title}</h1>
             <p>{service.introduction}</p>
           </div>
           <figure className="service-detail-hero__image">
             <img src={serviceImage(service)} alt={imageAlt} width="1241" height="735" />
-            <figcaption>{service.shortTitle}</figcaption>
           </figure>
         </div>
       </section>
@@ -40,7 +50,6 @@ export default function ServiceDetailPage() {
       <section className="service-detail-body section-pad">
         <div className="container service-detail-body__grid">
           <div className="service-detail-body__main">
-            <p className="eyebrow">Capability scope</p>
             <h2>Service scope aligned to your operating environment.</h2>
             <p className="service-detail-body__intro">
               This capability overview outlines the areas covered by the service.
@@ -65,7 +74,6 @@ export default function ServiceDetailPage() {
         <div className="container">
           <div className="section-row">
             <div>
-              <p className="eyebrow">Related expertise</p>
               <h2>Explore complementary capabilities.</h2>
             </div>
             <Link className="text-link" to="/services">
@@ -77,7 +85,6 @@ export default function ServiceDetailPage() {
               <Link className="related-service-card" key={item.slug} to={`/services/${item.slug}`}>
                 <div className="related-service-card__visual">
                   <img src={serviceImage(item)} alt="" loading="lazy" />
-                  <span>{item.shortTitle}</span>
                 </div>
                 <div className="related-service-card__content">
                   <h3>{item.title}</h3>
