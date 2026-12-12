@@ -81,3 +81,29 @@ test("office address opens Apple Maps on iPhone", async ({ browser }) => {
     await context.close();
   }
 });
+
+test("brand logos stay contained and the marquee scrolls continuously", async ({ page }) => {
+  await page.goto("/");
+  const track = page.locator(".brand-marquee__track");
+  await expect(track).toBeVisible();
+
+  const dimensions = await track.evaluate((element) => {
+    const item = element.querySelector<HTMLElement>(".brand-marquee__item")!;
+    const images = [...element.querySelectorAll<HTMLImageElement>(".brand-marquee__item img")];
+    const sets = [...element.querySelectorAll<HTMLElement>(".brand-marquee__set")];
+    return {
+      itemHeight: item.getBoundingClientRect().height,
+      maxImageHeight: Math.max(...images.map((image) => image.getBoundingClientRect().height)),
+      setWidths: sets.map((set) => set.getBoundingClientRect().width),
+      animation: getComputedStyle(element).animation,
+      transform: getComputedStyle(element).transform,
+    };
+  });
+
+  expect(dimensions.maxImageHeight).toBeLessThanOrEqual(dimensions.itemHeight);
+  expect(Math.abs(dimensions.setWidths[0] - dimensions.setWidths[1])).toBeLessThan(1);
+  expect(dimensions.animation).toContain("90s linear infinite");
+  await page.waitForTimeout(400);
+  await expect.poll(() => track.evaluate((element) => getComputedStyle(element).transform))
+    .not.toBe(dimensions.transform);
+});
