@@ -33,8 +33,8 @@ export default function SiteFooter() {
         <div className="site-footer__column">
           <h2>Our Expertise</h2>
           {[
-            services.find((service) => service.slug === "computer-maintenance-and-amc"),
-            services.find((service) => service.slug === "network-installation-and-networking-solutions"),
+            services.find((service) => service.slug === "computer-maintenance-and-repair"),
+            services.find((service) => service.slug === "network-installation-and-maintenance"),
             services.find((service) => service.slug === "cctv-and-surveillance"),
             services.find((service) => service.slug === "server-and-storage-solutions"),
             services.find((service) => service.slug === "enterprise-av-and-collaboration"),

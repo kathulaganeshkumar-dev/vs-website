@@ -62,6 +62,10 @@ function RouteEffects() {
         description: "The requested Varun Systems page could not be found.",
       };
 
+    const isKnownRoute = Boolean(service || pages[path]);
+    const origin = window.location.origin;
+    const canonicalUrl = `${origin}${path}`;
+
     document.title = meta.title;
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
@@ -74,10 +78,28 @@ function RouteEffects() {
       ?.setAttribute("content", meta.description);
     document
       .querySelector<HTMLMetaElement>('meta[property="og:url"]')
-      ?.setAttribute("content", `https://www.varunsystems.in${path}`);
+      ?.setAttribute("content", canonicalUrl);
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:image"]')
+      ?.setAttribute("content", `${origin}/images/hero-workspace.webp`);
     document
       .querySelector<HTMLLinkElement>('link[rel="canonical"]')
-      ?.setAttribute("href", `https://www.varunsystems.in${path}`);
+      ?.setAttribute("href", canonicalUrl);
+
+    const robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!isKnownRoute) {
+      if (robotsMeta) {
+        robotsMeta.setAttribute("content", "noindex, nofollow");
+      } else {
+        const tag = document.createElement("meta");
+        tag.name = "robots";
+        tag.content = "noindex, nofollow";
+        document.head.appendChild(tag);
+      }
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
+
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     document.getElementById("main-content")?.focus({ preventScroll: true });
   }, [location.pathname]);

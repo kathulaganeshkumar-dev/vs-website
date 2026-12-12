@@ -31,10 +31,10 @@ export default function AboutPage() {
           </div>
           <figure className="page-hero__image">
             <img
-              src="/images/it-operations-support.png"
+              src="/images/it-operations-support.webp"
               alt="IT operations team monitoring business systems in a server support center"
-              width="1536"
-              height="1024"
+              width="1280"
+              height="720"
               fetchPriority="high"
             />
           </figure>

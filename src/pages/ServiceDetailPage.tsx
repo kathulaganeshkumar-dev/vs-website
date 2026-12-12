@@ -40,9 +40,21 @@ export default function ServiceDetailPage() {
             </Link>
             <h1>{service.title}</h1>
             <p>{service.introduction}</p>
+            <Link
+              className="button"
+              to={`/contact?type=Service%20Enquiry&category=${encodeURIComponent(service.title)}&subject=${encodeURIComponent(`Service enquiry: ${service.title}`)}`}
+            >
+              Enquire about this service <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
           </div>
-          <figure className="service-detail-hero__image">
-            <img src={serviceImage(service)} alt={imageAlt} width="1241" height="735" />
+          <figure
+            className={`service-detail-hero__image${service.slug === "cloud-managed-services" ? " service-detail-hero__image--contain" : ""}`}
+          >
+            <img
+              src={serviceImage(service)}
+              alt={imageAlt}
+              fetchPriority="high"
+            />
           </figure>
         </div>
       </section>

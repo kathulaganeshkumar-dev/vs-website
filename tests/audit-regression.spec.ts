@@ -1,0 +1,237 @@
+import { expect, test } from "@playwright/test";
+
+const SERVICE_SLUGS = [
+  "it-products-and-supply",
+  "computer-maintenance-and-repair",
+  "network-installation-and-maintenance",
+  "annual-maintenance-contracts",
+  "networking-solutions",
+  "cctv-and-surveillance",
+  "fire-alarm-and-pa-systems",
+  "biometric-attendance-and-access-control",
+  "cloud-managed-services",
+  "server-and-storage-solutions",
+  "interactive-panels",
+  "enterprise-av-and-collaboration",
+  "data-center-and-power-solutions",
+  "manpower-supply",
+  "printer-copier-ups-services",
+];
+
+const ALL_ROUTES = [
+  "/",
+  "/about",
+  "/services",
+  "/products",
+  "/industries",
+  "/contact",
+  ...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
+];
+
+test("all 22 routes render cleanly with single H1, single description meta, and no overflow", async ({
+  page,
+}) => {
+  const pageErrors: string[] = [];
+  page.on("pageerror", (err) => pageErrors.push(String(err)));
+
+  for (const route of [...ALL_ROUTES, "/nonexistent-route-check"]) {
+    await page.goto(route);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).toBeVisible();
+
+    const metaDescCount = await page.locator('meta[name="description"]').count();
+    expect(metaDescCount, `meta[name="description"] count on ${route}`).toBe(1);
+
+    const robots = await page.evaluate(
+      () => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? null,
+    );
+    if (route === "/nonexistent-route-check") {
+      expect(robots).toBe("noindex, nofollow");
+    } else {
+      expect(robots).toBeNull();
+    }
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow, `horizontal overflow on ${route}`).toBe(false);
+  }
+
+  expect(pageErrors).toEqual([]);
+});
+
+test("footer expertise column renders all 5 service links plus directory link", async ({ page }) => {
+  await page.goto("/");
+  const footerLinks = page.locator(".site-footer__column:nth-of-type(3) a");
+  await expect(footerLinks).toHaveCount(6);
+  const hrefs = await footerLinks.evaluateAll((links) =>
+    links.map((link) => link.getAttribute("href")),
+  );
+  expect(hrefs).toContain("/services");
+  expect(hrefs).toContain("/services/computer-maintenance-and-repair");
+  expect(hrefs).toContain("/services/network-installation-and-maintenance");
+});
+
+test("header dropdown and mobile menu close on Escape and outside click", async ({ page }) => {
+  await page.goto("/");
+  const summary = page.locator(".services-menu summary");
+  await summary.click();
+  await expect(page.locator(".services-menu")).toHaveAttribute("open", "");
+
+  await page.locator("h1").click({ force: true });
+  await expect(page.locator(".services-menu")).not.toHaveAttribute("open", "");
+
+  await summary.click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".services-menu")).not.toHaveAttribute("open", "");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator(".mobile-menu-toggle").click();
+  await expect(page.locator("#primary-navigation")).toHaveClass(/is-open/);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#primary-navigation")).not.toHaveClass(/is-open/);
+});
+
+test("products search, category filters, and fire alarm/PA imagery work correctly", async ({
+  page,
+}) => {
+  await page.goto("/products");
+  await expect(page.locator("a.product-card")).toHaveCount(27);
+
+  const fireImg = await page
+    .locator("a.product-card", { hasText: "Fire Alarm Equipment" })
+    .locator("img")
+    .getAttribute("src");
+  const paImg = await page
+    .locator("a.product-card", { hasText: "Public Address Equipment" })
+    .locator("img")
+    .getAttribute("src");
+  expect(fireImg).toBe("/images/fire-alarm-systems.webp");
+  expect(paImg).toBe("/images/fire-alarm-systems.webp");
+
+  await page.getByRole("button", { name: "Security", exact: true }).click();
+  await expect(page.locator("a.product-card")).toHaveCount(7);
+
+  await page.fill("#product-search", "Fire Alarm");
+  await expect(page.locator("a.product-card")).toHaveCount(1);
+
+  await page.fill("#product-search", "no-matching-equipment");
+  await expect(page.getByRole("heading", { name: /No matching product categories/i })).toBeVisible();
+
+  await page.getByRole("button", { name: /Clear filters/i }).click();
+  await expect(page.locator("a.product-card")).toHaveCount(27);
+});
+
+test("service detail CTA prefills contact form and resets on plain contact navigation", async ({
+  page,
+}) => {
+  await page.goto("/services/cctv-and-surveillance");
+  await page.getByRole("link", { name: /Enquire about this service/i }).click();
+
+  await expect(page).toHaveURL(/\/contact\?type=Service%20Enquiry/);
+  await expect(page.locator("#enquiry-type")).toHaveValue("Service Enquiry");
+  await expect(page.locator("#enquiry-category")).toHaveValue("CCTV and Surveillance Systems");
+  await expect(page.locator("#enquiry-subject")).toHaveValue(
+    "Service enquiry: CCTV and Surveillance Systems",
+  );
+
+  await page.reload();
+  await expect(page.locator("#enquiry-category")).toHaveValue("CCTV and Surveillance Systems");
+
+  await page.locator(".site-footer a[href='/contact']").click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.locator("#enquiry-type")).toHaveValue("General Enquiry");
+  await expect(page.locator("#enquiry-category")).toHaveValue("");
+  await expect(page.locator("#enquiry-subject")).toHaveValue("");
+});
+
+test("contact enquiry form validates invalid input and prepares safe mailto drafts", async ({
+  page,
+}) => {
+  await page.goto("/contact");
+
+  await page.getByRole("button", { name: /Prepare email/i }).click();
+  await expect(page.locator(".form-field__error")).toHaveCount(4);
+  await expect(page.locator(".form-feedback")).toBeHidden();
+
+  await page.fill("#enquiry-name", "   ");
+  await page.fill("#enquiry-email", "a@b");
+  await page.fill("#enquiry-phone", "not-a-phone-abc");
+  await page.fill("#enquiry-subject", "   ");
+  await page.fill("#enquiry-message", "   ");
+  await page.getByRole("button", { name: /Prepare email/i }).click();
+  await expect(page.locator(".form-field__error")).toHaveCount(5);
+
+  await page.fill("#enquiry-name", "Asha Rao");
+  await page.fill("#enquiry-email", "asha.rao@example.com");
+  await page.fill("#enquiry-phone", "+91-98765 43210");
+  await page.fill("#enquiry-subject", "Switches & UPS Quote #1");
+  await page.fill("#enquiry-message", "Need 10 managed switches & 2 online UPS units.");
+  await page.getByRole("button", { name: /Prepare email/i }).click();
+
+  await expect(page.locator(".form-feedback")).toBeVisible();
+  const href = await page.locator(".form-feedback a").first().getAttribute("href");
+  expect(href).toContain("mailto:info@varunsystems.in?subject=Switches%20%26%20UPS%20Quote%20%231");
+
+  await page.fill("#enquiry-message", "X".repeat(5000));
+  await page.getByRole("button", { name: /Prepare email/i }).click();
+  await expect(page.locator(".form-feedback__warning")).toBeVisible();
+  const cappedHref = await page.locator(".form-feedback a").first().getAttribute("href");
+  expect((cappedHref ?? "").length).toBeLessThanOrEqual(1800);
+});
+
+test("contact hero never overlaps H1 across mobile, tablet, and desktop viewports", async ({
+  page,
+}) => {
+  const viewports = [
+    { width: 320, height: 700 },
+    { width: 360, height: 800 },
+    { width: 375, height: 812 },
+    { width: 390, height: 844 },
+    { width: 430, height: 932 },
+    { width: 768, height: 1024 },
+    { width: 820, height: 1180 },
+    { width: 1440, height: 900 },
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    await page.goto("/contact");
+    const geometry = await page.evaluate(() => {
+      const h1 = document.querySelector(".contact-page__hero h1")!.getBoundingClientRect();
+      const visual = document.querySelector(".contact-page__visual")!.getBoundingClientRect();
+      const overlaps = !(
+        h1.right <= visual.left ||
+        h1.left >= visual.right ||
+        h1.bottom <= visual.top ||
+        h1.top >= visual.bottom
+      );
+      return {
+        overlaps,
+        overflowX: document.documentElement.scrollWidth > window.innerWidth,
+        visualRight: visual.right,
+        innerWidth: window.innerWidth,
+      };
+    });
+    expect(geometry.overlaps, `overlap at ${viewport.width}px`).toBe(false);
+    expect(geometry.overflowX, `overflow at ${viewport.width}px`).toBe(false);
+    expect(geometry.visualRight).toBeLessThanOrEqual(geometry.innerWidth + 1);
+  }
+});
+
+test("hero video toggle and reduced motion preferences work cleanly", async ({ page }) => {
+  await page.goto("/");
+  const toggle = page.locator(".hero__video-toggle");
+  await expect(toggle).toContainText("Pause video");
+  await toggle.click();
+  await expect(toggle).toContainText("Play video");
+  expect(await page.locator("video").evaluate((v) => v.paused)).toBe(true);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  expect(await page.locator("video").evaluate((v) => v.paused)).toBe(true);
+  const animName = await page
+    .locator(".brand-marquee__track")
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(animName).toBe("none");
+});

@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Globe, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Phone, Globe } from "lucide-react";
 import EnquiryForm from "../components/EnquiryForm";
 import Seo from "../components/Seo";
 import AddressMapLink from "../components/AddressMapLink";
@@ -67,9 +67,7 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <h3>Website</h3>
-                  <a href="https://www.varunsystems.in" target="_blank" rel="noreferrer">
-                    {company.website} <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
+                  <span className="contact-info__text">{company.website}</span>
                 </div>
               </div>
             </div>

@@ -23,10 +23,11 @@ export default function ServicesPage() {
           </div>
           <figure className="service-page-visual">
             <img
-              src="/images/expertise-server-technician.png"
+              src="/images/expertise-server-technician.webp"
               alt="IT technician servicing server equipment in an office data center"
-              width="1344"
-              height="768"
+              width="1280"
+              height="720"
+              fetchPriority="high"
             />
           </figure>
         </div>

@@ -1,9 +1,12 @@
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   Mail,
   MapPin,
+  Pause,
   Phone,
+  Play,
 } from "lucide-react";
 import { Link } from "react-router";
 import IndustryCard from "../components/IndustryCard";
@@ -48,6 +51,38 @@ const strengths = [
 ];
 
 export default function HomePage() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const userPausedRef = useRef(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(() =>
+    typeof window !== "undefined"
+      ? !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : true,
+  );
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      userPausedRef.current = true;
+      video.pause();
+      setIsVideoPlaying(false);
+    }
+  }, []);
+
+  function toggleVideo() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isVideoPlaying) {
+      userPausedRef.current = true;
+      video.pause();
+      setIsVideoPlaying(false);
+    } else {
+      userPausedRef.current = false;
+      void video.play();
+      setIsVideoPlaying(true);
+    }
+  }
+
   return (
     <>
       <Seo
@@ -57,12 +92,20 @@ export default function HomePage() {
       <section className="hero hero--video">
         <div className="hero__video-bg" aria-hidden="true">
           <video
+            ref={videoRef}
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             poster="/images/hero-workspace.webp"
+            onPlay={() => {
+              if (userPausedRef.current) {
+                videoRef.current?.pause();
+              } else {
+                setIsVideoPlaying(true);
+              }
+            }}
           >
             <source src="/videos/varun-systems-overview.webm" type="video/webm" />
           </video>
@@ -77,6 +120,15 @@ export default function HomePage() {
             </p>
           </div>
         </div>
+        <button
+          className="hero__video-toggle"
+          type="button"
+          onClick={toggleVideo}
+          aria-pressed={!isVideoPlaying}
+        >
+          {isVideoPlaying ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+          {isVideoPlaying ? "Pause video" : "Play video"}
+        </button>
       </section>
 
       <BrandLogoMarquee />

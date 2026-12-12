@@ -17,6 +17,7 @@ export default function Carousel({ label, children, autoPlayMs }: CarouselProps)
   const animationFrameRef = useRef<number | undefined>(undefined);
   const [isVisible, setIsVisible] = useState(false);
   const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const cloneCount = children.length > 3 ? 3 : 0;
 
   const normalizePosition = useCallback((track = trackRef.current) => {
@@ -126,13 +127,14 @@ export default function Carousel({ label, children, autoPlayMs }: CarouselProps)
       !autoplayIntervalMs ||
       !isVisible ||
       hasKeyboardFocus ||
+      isHovered ||
       children.length < 2
     ) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) move(1);
     }, autoplayIntervalMs);
     return () => window.clearInterval(timer);
-  }, [autoplayIntervalMs, children.length, hasKeyboardFocus, isVisible, move]);
+  }, [autoplayIntervalMs, children.length, hasKeyboardFocus, isHovered, isVisible, move]);
 
   useEffect(() => () => {
     if (wrapTimerRef.current !== undefined) window.clearTimeout(wrapTimerRef.current);
@@ -157,6 +159,8 @@ export default function Carousel({ label, children, autoPlayMs }: CarouselProps)
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setHasKeyboardFocus(true)}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {

@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -848,6 +847,7 @@ textarea:focus-visible {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+  margin-top: 18px;
 }
 
 .product-grid--featured {
@@ -1696,6 +1696,11 @@ textarea:focus-visible {
   object-fit: cover;
 }
 
+.service-detail-hero__image--contain img {
+  object-fit: contain;
+  background: #fff;
+}
+
 .service-detail-hero__graphic {
   position: relative;
   width: min(100%, 430px);
@@ -1948,7 +1953,7 @@ textarea:focus-visible {
 }
 
 .catalogue-search__field input::placeholder {
-  color: #827b85;
+  color: #6c6570;
 }
 
 .catalogue-search__field > button {
@@ -1994,9 +1999,9 @@ textarea:focus-visible {
 
 .catalogue-results {
   min-height: 36px;
-  padding-top: 13px;
-  color: #6f6872;
-  font-size: 0.88rem;
+  padding-top: 16px;
+  color: #5d5661;
+  font-size: 0.9rem;
 }
 
 .catalogue-empty {
@@ -2181,11 +2186,17 @@ textarea:focus-visible {
 
 .industry-hero-graphic__node {
   position: absolute;
-  width: 28px;
-  height: 28px;
-  background: #fff;
-  border: 2px solid var(--brand);
-  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--brand);
+}
+
+.industry-hero-graphic__node svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .industry-hero-graphic__node--one {
@@ -2196,7 +2207,7 @@ textarea:focus-visible {
 .industry-hero-graphic__node--two {
   top: 45%;
   right: 3%;
-  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .industry-hero-graphic__node--three {
@@ -2207,7 +2218,7 @@ textarea:focus-visible {
 .industry-hero-graphic__node--four {
   top: 26%;
   left: 7%;
-  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .industry-page-section {
@@ -2377,7 +2388,8 @@ textarea:focus-visible {
 }
 
 .contact-info__item address,
-.contact-info__item a {
+.contact-info__item a,
+.contact-info__text {
   display: block;
   color: #5e5862;
   font-size: 0.94rem;
@@ -2478,7 +2490,7 @@ textarea:focus-visible {
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: #8b848e;
+  color: #6c6570;
   opacity: 1;
 }
 
@@ -2486,6 +2498,31 @@ textarea:focus-visible {
 .form-field select:focus,
 .form-field textarea:focus {
   border-color: var(--brand);
+}
+
+.form-field [aria-invalid="true"] {
+  border-color: #a5482c;
+}
+
+.form-field__error {
+  color: #9e381c;
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.form-feedback__warning {
+  margin-top: 6px;
+  color: #7c2d12;
+  font-size: 0.84rem;
+}
+
+.form-feedback__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 8px;
 }
 
 .form-submit-row {
@@ -3297,7 +3334,8 @@ textarea:focus-visible {
 }
 
 .page-hero--contact {
-  background-image: linear-gradient(100deg, rgba(248, 246, 249, 0.97) 0%, rgba(248, 246, 249, 0.86) 59%, rgba(248, 246, 249, 0.62) 100%), url("/images/cctv-systems.webp");
+  background-color: var(--paper);
+  background-image: linear-gradient(100deg, rgba(248, 246, 249, 0.97) 0%, rgba(248, 246, 249, 0.9) 59%, rgba(248, 246, 249, 0.72) 100%), url("/images/cctv-systems.webp");
 }
 
 .service-detail-hero {
@@ -3509,9 +3547,17 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .brand-marquee__viewport {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
   .brand-marquee__track {
-    animation-duration: 90s !important;
-    animation-iteration-count: infinite !important;
+    animation: none !important;
+  }
+
+  .brand-marquee__set[aria-hidden="true"] {
+    display: none;
   }
 }
 
@@ -3670,7 +3716,7 @@ body,
 }
 
 .brand__wordmark strong {
-  color: var(--accent);
+  color: #bc4b14;
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -4124,6 +4170,31 @@ body,
   }
 }
 
+@media (max-width: 870px) {
+  .contact-page__hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 42px;
+  }
+
+  .contact-page__hero .page-hero__copy {
+    max-width: 100%;
+  }
+
+  .contact-page__hero .page-hero__copy h1 {
+    margin-top: 0;
+    max-width: 100%;
+  }
+
+  .contact-page__visual {
+    width: min(100%, 520px);
+    min-height: 0;
+    aspect-ratio: 1.35;
+    justify-self: center;
+  }
+}
+
 @media (max-width: 600px) {
   .carousel {
     margin-inline: clamp(44px, 12vw, 64px);
@@ -4166,6 +4237,10 @@ body,
 }
 
 @media (max-width: 380px) {
+  .carousel {
+    margin-inline: 0;
+  }
+
   .carousel__arrows {
     position: static;
     justify-content: space-between;
@@ -4176,6 +4251,10 @@ body,
   .carousel__arrows .carousel__control:first-child,
   .carousel__arrows .carousel__control:last-child {
     transform: none;
+  }
+
+  .contact-page__visual {
+    min-height: 200px;
   }
 }
 
