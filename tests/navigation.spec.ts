@@ -55,3 +55,29 @@ test("ordinary visible text does not use the I-beam cursor", async ({ page }) =>
   expect(textCursors.length).toBeGreaterThan(0);
   expect(textCursors).not.toContain("text");
 });
+
+test("office address opens Google Maps on desktop", async ({ page }) => {
+  await page.goto("/contact");
+  const address = page.getByRole("link", { name: /F-403, 4th Floor, Dasaiah Plaza/ }).first();
+
+  await expect(address).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\/place\//);
+  await expect(address).toContainText("F-403, 4th Floor, Dasaiah Plaza, 12-5-37, Patel Nagar, Moosapet, Hyderabad, Telangana 500018, India.");
+});
+
+test("office address opens Apple Maps on iPhone", async ({ browser }) => {
+  const context = await browser.newContext({
+    userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+  });
+  const page = await context.newPage();
+
+  try {
+    await page.goto("/contact");
+    const address = page.getByRole("link", { name: /F-403, 4th Floor, Dasaiah Plaza/ }).first();
+    await expect(address).toHaveAttribute("href", "https://maps.apple.com/?ll=17.4685288,78.4265755&q=Dasaiah%20Plaza");
+    await expect(address).toContainText("F-403, 4th Floor, Dasaiah Plaza, 12-5-37, Patel Nagar, Moosapet, Hyderabad, Telangana 500018, India.");
+  } finally {
+    await context.close();
+  }
+});

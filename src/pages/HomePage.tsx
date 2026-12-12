@@ -13,6 +13,7 @@ import BrandLogoMarquee from "../components/BrandLogoMarquee";
 import SectionHeading from "../components/SectionHeading";
 import ServiceCard from "../components/ServiceCard";
 import Seo from "../components/Seo";
+import AddressMapLink from "../components/AddressMapLink";
 import { company } from "../data/company";
 import { industries } from "../data/industries";
 import { products } from "../data/products";
@@ -201,7 +202,7 @@ export default function HomePage() {
           <div className="contact-band__details">
             <div>
               <MapPin size={18} aria-hidden="true" />
-              <p>{company.address}</p>
+              <p><AddressMapLink>{company.address}</AddressMapLink></p>
             </div>
             <div>
               <Mail size={18} aria-hidden="true" />

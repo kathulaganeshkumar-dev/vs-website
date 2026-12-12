@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone, Globe, ArrowUpRight } from "lucide-react";
 import EnquiryForm from "../components/EnquiryForm";
 import Seo from "../components/Seo";
+import AddressMapLink from "../components/AddressMapLink";
 import { company } from "../data/company";
 
 export default function ContactPage() {
@@ -35,7 +36,7 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <h3>Office</h3>
-                  <address>{company.address}</address>
+                  <address><AddressMapLink>{company.address}</AddressMapLink></address>
                 </div>
               </div>
               <div className="contact-info__item">

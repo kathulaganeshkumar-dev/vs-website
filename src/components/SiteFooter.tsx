@@ -1,5 +1,6 @@
 import { ArrowUpRight, MapPin, Mail, Phone } from "lucide-react";
 import { Link } from "react-router";
+import AddressMapLink from "./AddressMapLink";
 import { company } from "../data/company";
 import { services } from "../data/services";
 
@@ -50,7 +51,7 @@ export default function SiteFooter() {
           <h2>Contact</h2>
           <p>
             <MapPin size={16} aria-hidden="true" />
-            <span>{company.address}</span>
+            <span><AddressMapLink>{company.address}</AddressMapLink></span>
           </p>
           <p>
             <Mail size={16} aria-hidden="true" />
