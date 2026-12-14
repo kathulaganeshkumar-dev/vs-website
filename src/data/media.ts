@@ -64,10 +64,10 @@ export function serviceCapabilityImage(service: Service, capability: string) {
 
 export function industryImage(group: IndustryGroup) {
   const title = group.title.toLowerCase();
-  if (title.includes("government")) return "/images/hero-workspace.webp";
-  if (title.includes("manufacturing")) return "/images/copier-support.webp";
-  if (title.includes("infrastructure") || title.includes("service")) return "/images/cctv-systems.webp";
-  if (title.includes("corporate")) return infrastructureImage;
+  if (title.includes("government")) return "/images/government-public-sector.jpg";
+  if (title.includes("manufacturing")) return "/images/manufacturing-industrial.jpg";
+  if (title.includes("infrastructure") || title.includes("service")) return "/images/infrastructure-service-sectors.jpg";
+  if (title.includes("corporate")) return "/images/corporate-private-sectors.jpg";
   return "/images/team-workspace.webp";
 }
 
