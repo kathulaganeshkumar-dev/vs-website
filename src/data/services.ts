@@ -156,7 +156,7 @@ export const services: Service[] = [
       "Related installation and support enquiries",
     ],
     icon: Radio,
-    image: "/images/fire-alarm-systems.webp",
+    image: "/images/fire-alarm-systems.jpg",
     relatedProducts: ["Fire alarm and PA equipment"],
   },
   {
@@ -221,7 +221,6 @@ export const services: Service[] = [
     introduction:
       "The company profile presents interactive panels for classroom and professional environments, including learning and presentation use cases.",
     capabilities: [
-      "Interactive panel supply enquiries",
       "Educational and classroom applications",
       "Presentation and meeting applications",
     ],

@@ -19,7 +19,7 @@ const serviceImages: Record<string, string> = {
   "annual-maintenance-contracts": "/images/annual-maintenance-workshop.webp",
   "networking-solutions": "/images/networking-solutions-team.webp",
   "cctv-and-surveillance": "/images/cctv-installation-team.webp",
-  "fire-alarm-and-pa-systems": "/images/fire-alarm-systems.webp",
+  "fire-alarm-and-pa-systems": "/images/fire-alarm-systems.jpg",
   "biometric-attendance-and-access-control": "/images/biometric-access-installation.webp",
   "cloud-managed-services": "/images/cloud-managed-services-diagram.svg",
   "server-and-storage-solutions": infrastructureImage,
@@ -37,25 +37,151 @@ export function serviceImage(service: Service) {
 export function serviceCapabilityImage(service: Service, capability: string) {
   const text = capability.toLowerCase();
 
+  if (service.slug === "it-products-and-supply" && /parts|peripherals|storage/.test(text)) {
+    return "/images/computer-parts-peripherals.jpg";
+  }
   if (service.slug === "it-products-and-supply" && /desktop|laptop|computer|workstation/.test(text)) {
-    return "/images/hero-workspace.webp";
+    return "/images/desktops-laptops-workstations.jpg";
+  }
+  if (service.slug === "it-products-and-supply" && /ups/.test(text)) {
+    return "/images/ups-systems-lineup.jpg";
+  }
+  if (/printer/.test(text) && /ups/.test(text) && /repair/.test(text)) {
+    return "/images/printer-scanner-monitor-ups-repair.jpg";
+  }
+  if (/ups.*network.*maintenance/.test(text)) {
+    return "/images/ups-network-maintenance.jpg";
+  }
+  if (/power distribution units|\bpdu\b/.test(text)) {
+    return "/images/power-distribution-units-rack.jpg";
   }
   if (/ups|power|battery|\bpdu\b/.test(text)) return powerImage;
   if (/printer|copier|scanner|\bprint\b/.test(text)) {
     return /copier/.test(text) ? "/images/copier-support.webp" : printerImage;
   }
+  if (/biometric attendance systems/.test(text)) {
+    return "/images/biometric-attendance-modern.jpg";
+  }
+  if (/access.control systems/.test(text)) {
+    return "/images/access-control-systems.jpg";
+  }
+  if (/attendance and security equipment enquiries/.test(text)) {
+    return "/images/attendance-security-enquiries.jpg";
+  }
   if (/biometric|attendance|access.control/.test(text)) return biometricImage;
+  if (/cat5|cat6|wired.network/.test(text)) {
+    return "/images/wired-networks-cabling.jpg";
+  }
+  if (/wi.fi|wireless.network/.test(text)) {
+    return "/images/wireless-wifi-access-points.jpg";
+  }
+  if (/remote.network.*monitoring|network.management.and.monitoring/.test(text)) {
+    return "/images/remote-network-monitoring.jpg";
+  }
+  if (/\blan\b.*\bman\b.*\bwan\b/.test(text)) {
+    return "/images/lan-man-wan-configuration.jpg";
+  }
+  if (/router.*switch.*troubleshooting|network.module.troubleshooting/.test(text)) {
+    return "/images/router-switch-troubleshooting.jpg";
+  }
+  if (/firewall|proxy/.test(text)) {
+    return "/images/firewall-proxy-configuration.jpg";
+  }
+  if (/server.*lan.*maintenance/.test(text)) {
+    return "/images/server-lan-maintenance.jpg";
+  }
+  if (/local area network/.test(text)) {
+    return "/images/local-area-network-lan.jpg";
+  }
+  if (/wide area network/.test(text)) {
+    return "/images/wide-area-network-wan.jpg";
+  }
+  if (/network design.*installation/.test(text)) {
+    return "/images/network-design-installation.jpg";
+  }
+  if (/network maintenance and troubleshooting/.test(text)) {
+    return "/images/network-maintenance-troubleshooting.jpg";
+  }
+  if (/network infrastructure support/.test(text)) {
+    return "/images/network-infrastructure-support.jpg";
+  }
+  if (/cloud networking and network security/.test(text)) {
+    return "/images/cloud-networking-security.jpg";
+  }
   if (/network|\blan\b|\bman\b|\bwan\b|wi.fi|wireless|cabling|ethernet|router|switch|firewall|proxy/.test(text)) {
     return networkImage;
   }
+  if (/hd cctv cameras/.test(text)) {
+    return "/images/hd-cctv-cameras.png";
+  }
   if (/cctv|camera|\bdvr\b|\bnvr\b|surveillance/.test(text)) return "/images/cctv-systems.webp";
-  if (/fire|public.address|\bpa\b/.test(text)) return "/images/fire-alarm-systems.webp";
+  if (service.slug === "fire-alarm-and-pa-systems" && /installation.*support/.test(text)) {
+    return "/images/fire-installation-support.jpg";
+  }
+  if (/public.address|\bpa\b/.test(text) && !/fire/.test(text)) {
+    return "/images/public-address-systems.jpg";
+  }
+  if (/fire|public.address|\bpa\b/.test(text)) return "/images/fire-alarm-systems.jpg";
   if (/manpower|workforce|skilled|\brole\b/.test(text)) return manpowerImage;
+  if (/educational and classroom/.test(text)) {
+    return "/images/educational-classroom-panel.jpg";
+  }
+  if (/presentation and meeting/.test(text)) {
+    return "/images/presentation-meeting-panel.jpg";
+  }
+  if (/professional audio systems/.test(text)) {
+    return "/images/professional-audio-systems-studio.jpg";
+  }
+  if (/meeting.room solutions/.test(text)) {
+    return "/images/meeting-room-solutions.jpg";
+  }
   if (/interactive|panel|display|video.conference|audio|collaboration|meeting|classroom|presentation/.test(text)) {
     return meetingImage;
   }
+  if (/operating system|debugging|virus/.test(text)) {
+    return "/images/os-debugging-virus-removal.jpg";
+  }
+  if (/data.recovery/.test(text)) {
+    return "/images/hard-drive-data-recovery.jpg";
+  }
+  if (/remote.management|monitoring.support/.test(text)) {
+    return "/images/remote-management-monitoring.jpg";
+  }
+  if (/computer.*desktop.*laptop.*maintenance/.test(text)) {
+    return "/images/computer-desktop-laptop-maintenance.jpg";
+  }
+  if (service.slug === "cctv-and-surveillance" && /installation.*troubleshooting.*maintenance/.test(text)) {
+    return "/images/cctv-installation-maintenance.jpg";
+  }
   if (/computer|desktop|laptop|hardware|upgrade|software|virus|data.recovery|troubleshooting|repair|technician|remote.management/.test(text)) {
     return repairImage;
+  }
+  if (/cloud infrastructure management/.test(text)) {
+    return "/images/cloud-infrastructure-management.jpg";
+  }
+  if (/hybrid and virtual infrastructure planning/.test(text)) {
+    return "/images/hybrid-virtual-planning.jpg";
+  }
+  if (/cloud migration support/.test(text)) {
+    return "/images/cloud-migration-support.jpg";
+  }
+  if (/thin.client/.test(text)) {
+    return "/images/thin-client-solutions.jpg";
+  }
+  if (/virtualization.*vpn|vpn-related/.test(text)) {
+    return "/images/virtualization-vpn-solutions.jpg";
+  }
+  if (/infrastructure optimization/.test(text)) {
+    return "/images/infrastructure-optimization.jpg";
+  }
+  if (/storage solutions and storage consolidation/.test(text)) {
+    return "/images/storage-solutions-consolidation.jpg";
+  }
+  if (/data.center infrastructure/.test(text)) {
+    return "/images/data-center-infrastructure-hall.jpg";
+  }
+  if (/related server and storage/.test(text)) {
+    return "/images/related-server-storage.jpg";
   }
   if (/cloud|server|storage|data.center|virtual|thin.client/.test(text)) return infrastructureImage;
 
