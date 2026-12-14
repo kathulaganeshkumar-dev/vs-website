@@ -19,25 +19,7 @@ export default function IndustriesPage() {
               manufacturing, infrastructure and service-sector environments.
             </p>
           </div>
-          <div className="industry-hero-graphic" aria-hidden="true">
-            <div className="industry-hero-graphic__center">VS</div>
-            <span className="industry-hero-graphic__orbit industry-hero-graphic__orbit--one" />
-            <span className="industry-hero-graphic__orbit industry-hero-graphic__orbit--two" />
-            {["one", "two", "three", "four"].map((pos) => (
-              <span className={`industry-hero-graphic__node industry-hero-graphic__node--${pos}`} key={pos}>
-                <svg viewBox="0 0 32 32" fill="none">
-                  <polygon
-                    points="9,2 23,2 30,16 23,30 9,30 2,16"
-                    fill="#ffffff"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                  />
-                </svg>
-              </span>
-            ))}
-          </div>
         </div>
-        <span className="page-hero__shape page-hero__shape--two" aria-hidden="true" />
       </section>
 
       <section className="industry-page-section section-pad">

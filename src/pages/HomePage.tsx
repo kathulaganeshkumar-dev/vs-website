@@ -61,7 +61,7 @@ export default function HomePage() {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             poster="/images/hero-workspace.webp"
           >
             <source src="/videos/varun-systems-overview.webm" type="video/webm" />

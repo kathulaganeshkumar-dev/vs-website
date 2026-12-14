@@ -63,8 +63,7 @@ export default function SiteHeader() {
       <header className="site-header" ref={headerRef}>
         <div className="container site-header__main">
           <Link className="brand" to="/" aria-label="Varun Systems home" onClick={closeMenus}>
-            <img src="/images/varun-systems-mark.png" alt="" width="110" height="145" />
-            <span className="brand__wordmark"><strong>VARUN</strong><span>SYSTEMS</span></span>
+            <img src="/images/varun-systems-logo.png" alt="Varun Systems" width="724" height="164" />
           </Link>
           <button
             ref={toggleButtonRef}

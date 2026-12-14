@@ -10,8 +10,7 @@ export default function SiteFooter() {
       <div className="container site-footer__main">
         <div className="site-footer__brand">
           <Link className="brand brand--footer" to="/" aria-label="Varun Systems home">
-            <img src="/images/varun-systems-mark.png" alt="" width="110" height="145" loading="lazy" />
-            <span className="brand__wordmark"><strong>VARUN</strong><span>SYSTEMS</span></span>
+            <img src="/images/varun-systems-logo.png" alt="Varun Systems" width="724" height="164" loading="lazy" />
           </Link>
           <p>
             IT products, infrastructure services and technical support for

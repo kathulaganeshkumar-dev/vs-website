@@ -106,8 +106,8 @@ test("products search, category filters, and fire alarm/PA imagery work correctl
     .locator("a.product-card", { hasText: "Public Address Equipment" })
     .locator("img")
     .getAttribute("src");
-  expect(fireImg).toBe("/images/fire-alarm-systems.webp");
-  expect(paImg).toBe("/images/fire-alarm-systems.webp");
+  expect(fireImg).toBe("/images/fire-alarm-equipment.jpg");
+  expect(paImg).toBe("/images/public-address-equipment.jpg");
 
   await page.getByRole("button", { name: "Security", exact: true }).click();
   await expect(page.locator("a.product-card")).toHaveCount(7);
