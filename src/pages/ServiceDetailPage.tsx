@@ -68,16 +68,24 @@ export default function ServiceDetailPage() {
               Equipment selection, coverage and delivery requirements can be
               defined with Varun Systems for your organization.
             </p>
-            <Carousel label={`Scope and capabilities for ${service.title}`} autoPlayMs={4000}>
-              {service.capabilities.map((capability) => (
+            {(() => {
+              const scopeCards = service.capabilities.map((capability) => (
                 <article className="scope-slide" key={capability}>
                   <img src={serviceCapabilityImage(service, capability)} alt="" loading="lazy" />
                   <div className="scope-slide__content">
                     <h3>{capability}</h3>
                   </div>
                 </article>
-              ))}
-            </Carousel>
+              ));
+
+              return service.capabilities.length <= 2 ? (
+                <div className="scope-grid">{scopeCards}</div>
+              ) : (
+                <Carousel label={`Scope and capabilities for ${service.title}`} autoPlayMs={4000}>
+                  {scopeCards}
+                </Carousel>
+              );
+            })()}
           </div>
         </div>
       </section>

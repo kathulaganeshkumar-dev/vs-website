@@ -4007,8 +4007,27 @@ body,
   grid-template-columns: minmax(0, 1fr);
 }
 
-.service-detail-body .carousel {
+.service-detail-body .carousel,
+.service-detail-body .scope-grid {
   margin-top: 28px;
+}
+
+.scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.scope-grid .scope-slide > img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-position: center top;
+}
+
+@media (max-width: 720px) {
+  .scope-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .scope-slide {
@@ -4026,6 +4045,7 @@ body,
   height: 210px;
   flex: 0 0 auto;
   object-fit: cover;
+  object-position: center 20%;
 }
 
 .scope-slide__content {

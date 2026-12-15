@@ -141,15 +141,18 @@ export default function Carousel({ label, children, autoPlayMs }: CarouselProps)
     if (animationFrameRef.current !== undefined) window.cancelAnimationFrame(animationFrameRef.current);
   }, []);
 
+  const leadingClones = cloneCount > 0 ? children.slice(-cloneCount) : [];
+  const trailingClones = cloneCount > 0 ? children.slice(0, cloneCount) : [];
+
   const slides = [
-    ...children.slice(-cloneCount).map((child, index) => ({
+    ...leadingClones.map((child, index) => ({
       child,
       index: children.length - cloneCount + index,
       key: `leading-${index}`,
       clone: true,
     })),
     ...children.map((child, index) => ({ child, index, key: `original-${index}`, clone: false })),
-    ...children.slice(0, cloneCount).map((child, index) => ({ child, index, key: `trailing-${index}`, clone: true })),
+    ...trailingClones.map((child, index) => ({ child, index, key: `trailing-${index}`, clone: true })),
   ];
 
   return (

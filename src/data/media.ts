@@ -55,7 +55,16 @@ export function serviceCapabilityImage(service: Service, capability: string) {
   if (/power distribution units|\bpdu\b/.test(text)) {
     return "/images/power-distribution-units-rack.jpg";
   }
-  if (/ups|power|battery|\bpdu\b/.test(text)) return powerImage;
+  if (/ups supply, installation and repair enquiries/.test(text)) {
+    return "/images/ups-supply-installation-repair.jpg";
+  }
+  if (/single- and three-phase ups systems/.test(text)) {
+    return "/images/single-three-phase-ups.jpg";
+  }
+  if (/ups|\bpower\b|battery|\bpdu\b/.test(text)) return powerImage;
+  if (/printer servicing.*chip-level/.test(text)) {
+    return "/images/printer-servicing-chip-level.jpg";
+  }
   if (/printer|copier|scanner|\bprint\b/.test(text)) {
     return /copier/.test(text) ? "/images/copier-support.webp" : printerImage;
   }
@@ -122,6 +131,15 @@ export function serviceCapabilityImage(service: Service, capability: string) {
     return "/images/public-address-systems.jpg";
   }
   if (/fire|public.address|\bpa\b/.test(text)) return "/images/fire-alarm-systems.jpg";
+  if (/manpower supply enquiries/.test(text)) {
+    return "/images/manpower-supply-enquiries.jpg";
+  }
+  if (/skilled workforce requirements/.test(text)) {
+    return "/images/skilled-workforce-requirements.jpg";
+  }
+  if (/role and organizational requirement discussions/.test(text)) {
+    return "/images/role-organizational-discussions.jpg";
+  }
   if (/manpower|workforce|skilled|\brole\b/.test(text)) return manpowerImage;
   if (/educational and classroom/.test(text)) {
     return "/images/educational-classroom-panel.jpg";

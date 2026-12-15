@@ -292,7 +292,6 @@ export const services: Service[] = [
       "Varun Systems' company profile includes printer and copier supply and services, alongside UPS supply, installation, troubleshooting and repair support.",
     capabilities: [
       "Printer supply, repair and maintenance",
-      "Copier supply, chip-level servicing and maintenance",
       "Printer servicing, including chip-level work described in the profile",
       "UPS supply, installation and repair enquiries",
       "Support for single- and three-phase UPS systems",
