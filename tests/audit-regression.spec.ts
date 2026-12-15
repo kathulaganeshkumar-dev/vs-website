@@ -145,6 +145,64 @@ test("service detail CTA prefills contact form and resets on plain contact navig
   await expect(page.locator("#enquiry-subject")).toHaveValue("");
 });
 
+test("clicking individual scope-of-work cards opens prefilled enquiry and prepares demo draft", async ({
+  page,
+}) => {
+  // 1. 2-item grid layout (Interactive Panels)
+  await page.goto("/services/interactive-panels");
+  await page.getByRole("link", { name: "Enquire about Educational and classroom applications" }).click();
+  await expect(page).toHaveURL(/\/contact\?type=Service%20Enquiry/);
+  await expect(page.locator("#enquiry-type")).toHaveValue("Service Enquiry");
+  await expect(page.locator("#enquiry-category")).toHaveValue("Interactive Panels");
+  await expect(page.locator("#enquiry-subject")).toHaveValue(
+    "Interactive Panels — Educational and classroom applications",
+  );
+
+  await page.fill("#enquiry-name", "Vikram Menon");
+  await page.fill("#enquiry-company", "Horizon Public School");
+  await page.fill("#enquiry-email", "vikram.menon@example.org");
+  await page.fill("#enquiry-phone", "+91-98480 11223");
+  await page.fill(
+    "#enquiry-message",
+    "Demo enquiry: Need 8 interactive flat panels with installation for smart classrooms.",
+  );
+  await page.getByRole("button", { name: /Prepare email/i }).click();
+  await expect(page.locator(".form-feedback")).toBeVisible();
+  const gridHref = await page.locator(".form-feedback a").first().getAttribute("href");
+  expect(gridHref).toContain(
+    "mailto:info@varunsystems.in?subject=Interactive%20Panels%20%E2%80%94%20Educational%20and%20classroom%20applications",
+  );
+
+  // 2. Carousel layout (Printer, Copier and UPS Services)
+  await page.goto("/services/printer-copier-ups-services");
+  await page
+    .locator('.carousel__slide:not([aria-hidden="true"]) a.scope-slide--link')
+    .filter({ hasText: "UPS supply, installation and repair enquiries" })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/contact\?type=Service%20Enquiry/);
+  await expect(page.locator("#enquiry-type")).toHaveValue("Service Enquiry");
+  await expect(page.locator("#enquiry-category")).toHaveValue("Printer, Copier and UPS Services");
+  await expect(page.locator("#enquiry-subject")).toHaveValue(
+    "Printer, Copier and UPS Services — UPS supply, installation and repair enquiries",
+  );
+
+  await page.fill("#enquiry-name", "Meera Nair");
+  await page.fill("#enquiry-company", "Deccan Diagnostics Pvt Ltd");
+  await page.fill("#enquiry-email", "meera.nair@example.com");
+  await page.fill("#enquiry-phone", "+91-90001 44556");
+  await page.fill(
+    "#enquiry-message",
+    "Demo enquiry: Looking for 3-phase online UPS installation and annual maintenance.",
+  );
+  await page.getByRole("button", { name: /Prepare email/i }).click();
+  await expect(page.locator(".form-feedback")).toBeVisible();
+  const carouselHref = await page.locator(".form-feedback a").first().getAttribute("href");
+  expect(carouselHref).toContain(
+    "mailto:info@varunsystems.in?subject=Printer%2C%20Copier%20and%20UPS%20Services%20%E2%80%94%20UPS%20supply%2C%20installation%20and%20repair%20enquiries",
+  );
+});
+
 test("contact enquiry form validates invalid input and prepares safe mailto drafts", async ({
   page,
 }) => {
@@ -197,6 +255,7 @@ test("contact hero never overlaps H1 across mobile, tablet, and desktop viewport
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await page.goto("/contact");
+    await expect(page.locator(".contact-page__hero h1")).toBeVisible();
     const geometry = await page.evaluate(() => {
       const h1 = document.querySelector(".contact-page__hero h1")!.getBoundingClientRect();
       const visual = document.querySelector(".contact-page__visual")!.getBoundingClientRect();
@@ -219,23 +278,16 @@ test("contact hero never overlaps H1 across mobile, tablet, and desktop viewport
   }
 });
 
-test("hero video autoplays without pause overlay and brand marquee scrolls without scrollbar", async ({
+test("hero slideshow cycles crisply without pause overlay and brand marquee scrolls without scrollbar", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(page.locator(".hero__video-toggle")).toHaveCount(0);
-  const videoProps = await page.locator("video").evaluate((v) => ({
-    autoplay: v.autoplay,
-    muted: v.muted,
-    loop: v.loop,
-    playsInline: v.playsInline,
-  }));
-  expect(videoProps).toEqual({
-    autoplay: true,
-    muted: true,
-    loop: true,
-    playsInline: true,
-  });
+  await expect(page.locator(".hero__slide")).toHaveCount(6);
+  const initialActive = await page.locator(".hero__slide--active").getAttribute("src");
+  await page.waitForTimeout(2300);
+  const nextActive = await page.locator(".hero__slide--active").getAttribute("src");
+  expect(nextActive).not.toBe(initialActive);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();

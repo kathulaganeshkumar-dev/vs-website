@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -47,7 +48,25 @@ const strengths = [
   },
 ];
 
+const heroSlides = [
+  "/images/data-center-infrastructure-hall.jpg",
+  "/images/network-installation-team.webp",
+  "/images/networking-solutions-team.webp",
+  "/images/cctv-installation-team.webp",
+  "/images/enterprise-av-collaboration-room.webp",
+  "/images/annual-maintenance-workshop.webp",
+];
+
 export default function HomePage() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <>
       <Seo
@@ -56,16 +75,17 @@ export default function HomePage() {
       />
       <section className="hero hero--video">
         <div className="hero__video-bg" aria-hidden="true">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster="/images/hero-workspace.webp"
-          >
-            <source src="/videos/varun-systems-overview.webm" type="video/webm" />
-          </video>
+          {heroSlides.map((src, index) => (
+            <img
+              key={src}
+              src={src}
+              alt=""
+              className={`hero__slide${index === activeSlide ? " hero__slide--active" : ""}`}
+              loading={index <= 1 ? "eager" : "lazy"}
+              decoding="async"
+              fetchPriority={index === 0 ? "high" : "auto"}
+            />
+          ))}
         </div>
         <div className="container hero__inner">
           <div className="hero__copy">

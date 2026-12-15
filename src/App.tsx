@@ -1,16 +1,17 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
-import AboutPage from "./pages/AboutPage";
-import ContactPage from "./pages/ContactPage";
 import HomePage from "./pages/HomePage";
-import IndustriesPage from "./pages/IndustriesPage";
-import NotFoundPage from "./pages/NotFoundPage";
-import ProductsPage from "./pages/ProductsPage";
-import ServiceDetailPage from "./pages/ServiceDetailPage";
-import ServicesPage from "./pages/ServicesPage";
 import { getService } from "./data/services";
+
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const IndustriesPage = lazy(() => import("./pages/IndustriesPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const ProductsPage = lazy(() => import("./pages/ProductsPage"));
+const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 
 function RouteEffects() {
   const location = useLocation();
@@ -115,16 +116,18 @@ function SiteLayout() {
       </a>
       <SiteHeader />
       <main id="main-content" className="site-main" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/:slug" element={<ServiceDetailPage />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/industries" element={<IndustriesPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/industries" element={<IndustriesPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </main>
       <SiteFooter />
       <RouteEffects />

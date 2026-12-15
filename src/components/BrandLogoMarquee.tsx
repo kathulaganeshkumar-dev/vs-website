@@ -83,12 +83,27 @@ const logos = Object.entries(logoFiles)
     };
   });
 
+function applyOpticalSize(img: HTMLImageElement | null) {
+  if (!img || !img.naturalWidth || !img.naturalHeight) return;
+  const ratio = img.naturalWidth / img.naturalHeight;
+  const rawHeight = Math.pow(3.3 / ratio, 0.44) * 42;
+  const height = Math.max(28, Math.min(52, Math.round(rawHeight)));
+  img.style.setProperty("--logo-h", `${height}px`);
+}
+
 function LogoSet({ hidden = false }: { hidden?: boolean }) {
   return (
     <div className="brand-marquee__set" aria-hidden={hidden || undefined}>
       {logos.map((logo) => (
         <div className="brand-marquee__item" key={logo.src}>
-          <img src={logo.src} alt={hidden ? "" : logo.name} loading="lazy" />
+          <img
+            src={logo.src}
+            alt={hidden ? "" : logo.name}
+            loading="eager"
+            decoding="async"
+            ref={applyOpticalSize}
+            onLoad={(event) => applyOpticalSize(event.currentTarget)}
+          />
         </div>
       ))}
     </div>

@@ -3457,15 +3457,30 @@ textarea:focus-visible {
   background: #2a2030;
 }
 
-.hero__video-bg video {
+.hero__video-bg video,
+.hero__slide {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
+.hero__slide {
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 450ms ease-in-out;
+  will-change: opacity;
+}
+
+.hero__slide--active {
+  opacity: 1;
+}
+
 .hero__video-bg::after {
   position: absolute;
+  z-index: 1;
   inset: 0;
   background: linear-gradient(90deg, rgba(20, 14, 26, 0.56) 0%, rgba(20, 14, 26, 0.36) 38%, rgba(20, 14, 26, 0.08) 64%, transparent 100%);
   content: "";
@@ -3537,17 +3552,19 @@ textarea:focus-visible {
 
 .brand-marquee__item {
   display: grid;
-  width: 170px;
+  width: auto;
+  min-width: 96px;
   height: 72px;
   flex: none;
   place-items: center;
-  padding: 10px 20px;
+  padding: 10px 26px;
 }
 
 .brand-marquee__item img {
   display: block;
-  width: 100%;
-  height: 52px;
+  width: auto;
+  height: var(--logo-h, 42px);
+  max-width: 225px;
   object-fit: contain;
   object-position: center;
 }
@@ -3564,7 +3581,15 @@ textarea:focus-visible {
 }
 
 @media (max-width: 640px) {
-  .brand-marquee__item { width: 150px; padding-inline: 16px; }
+  .brand-marquee__item {
+    min-width: 80px;
+    padding-inline: 18px;
+  }
+
+  .brand-marquee__item img {
+    height: calc(var(--logo-h, 42px) * 0.84);
+    max-width: 190px;
+  }
 }
 
 .hero--video .hero__footnote {
@@ -4039,6 +4064,17 @@ body,
   background: #fff;
 }
 
+.scope-slide--link {
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 180ms ease;
+}
+
+.scope-slide--link:hover,
+.scope-slide--link:focus-visible {
+  box-shadow: var(--shadow-card);
+}
+
 .scope-slide > img {
   display: block;
   width: 100%;
@@ -4049,6 +4085,9 @@ body,
 }
 
 .scope-slide__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   padding: 18px 20px;
 }
 
@@ -4057,6 +4096,17 @@ body,
   margin-top: 0;
   color: var(--ink);
   font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+}
+
+.scope-slide__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--brand, #6c2d7c);
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
 .related-service-card {

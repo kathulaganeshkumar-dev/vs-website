@@ -70,12 +70,20 @@ export default function ServiceDetailPage() {
             </p>
             {(() => {
               const scopeCards = service.capabilities.map((capability) => (
-                <article className="scope-slide" key={capability}>
+                <Link
+                  className="scope-slide scope-slide--link"
+                  key={capability}
+                  to={`/contact?type=Service%20Enquiry&category=${encodeURIComponent(service.title)}&subject=${encodeURIComponent(`${service.title} — ${capability}`)}`}
+                  aria-label={`Enquire about ${capability}`}
+                >
                   <img src={serviceCapabilityImage(service, capability)} alt="" loading="lazy" />
                   <div className="scope-slide__content">
                     <h3>{capability}</h3>
+                    <span className="scope-slide__cta">
+                      Enquire <ArrowUpRight size={15} aria-hidden="true" />
+                    </span>
                   </div>
-                </article>
+                </Link>
               ));
 
               return service.capabilities.length <= 2 ? (
