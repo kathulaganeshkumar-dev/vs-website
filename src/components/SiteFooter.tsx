@@ -58,12 +58,9 @@ export default function SiteFooter() {
           </p>
           <p>
             <Phone size={16} aria-hidden="true" />
-            <span>
-              {company.phones.map((phone, index) => (
-                <span key={phone}>
-                  {index > 0 && <br />}
-                  <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
-                </span>
+            <span className="site-footer__phones">
+              {company.phones.map((phone) => (
+                <a key={phone} href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
               ))}
             </span>
           </p>

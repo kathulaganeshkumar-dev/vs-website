@@ -139,7 +139,7 @@ export const products: Product[] = [
     slug: "hd-and-ip-cctv-cameras",
     name: "HD and IP CCTV Cameras",
     category: "Security",
-    description: "HD and IP surveillance cameras listed in the company profile.",
+    description: "HD and IP surveillance cameras for commercial and institutional premises.",
     icon: Camera,
   },
   {
@@ -202,7 +202,7 @@ export const products: Product[] = [
     slug: "video-door-phones",
     name: "Video Door Phones",
     category: "Security",
-    description: "Video door-phone equipment included in the company profile.",
+    description: "Video door-phone equipment for entry monitoring and premises access.",
     icon: Camera,
   },
   {
@@ -230,14 +230,14 @@ export const products: Product[] = [
     slug: "software-licensing",
     name: "Software Licensing",
     category: "Software & licensing",
-    description: "Software licensing enquiries, as listed in the newer company profile.",
+    description: "Enterprise software licensing and volume procurement enquiries.",
     icon: Cpu,
   },
   {
     slug: "tablets",
     name: "Tablet PCs",
     category: "Computing",
-    description: "Tablet PCs included in the company profile's product range.",
+    description: "Tablet PCs for mobile business, field and educational workflows.",
     icon: Tablet,
   },
 ];

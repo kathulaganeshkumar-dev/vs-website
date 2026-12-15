@@ -2,63 +2,20 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useSearchParams } from "react-router";
 import { company } from "../data/company";
-import { products } from "../data/products";
-import { services } from "../data/services";
-
-const enquiryTypes = [
-  "General Enquiry",
-  "Service Enquiry",
-  "Product Enquiry",
-  "Request a Quote",
-  "AMC Enquiry",
-  "Technical Support Enquiry",
-];
-
-const categories = [
-  ...new Set([
-    ...services.map((service) => service.title),
-    ...products.map((product) => product.name),
-  ]),
-];
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_CHAR_PATTERN = /^[+\d\s().-]+$/;
-const MAX_MAILTO_LENGTH = 1800;
-
-type FieldKey = "name" | "email" | "phone" | "enquiryType" | "subject" | "message";
-type FieldErrors = Partial<Record<FieldKey, string>>;
+import {
+  buildMailtoHref,
+  categories,
+  enquiryTypes,
+  validateEnquiry,
+  type FieldErrors,
+  type FieldKey,
+} from "../lib/enquiry";
 
 type PreparedDraft = {
   href: string;
   plainText: string;
   isTruncatedForMailto: boolean;
 };
-
-function buildMailtoHref(subject: string, body: string): { href: string; truncated: boolean } {
-  const full = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  if (full.length <= MAX_MAILTO_LENGTH) {
-    return { href: full, truncated: false };
-  }
-
-  const notice = "\n\n[Message truncated for email link length. Please paste the full copied text.]";
-  let low = 0;
-  let high = body.length;
-  while (low < high) {
-    const mid = Math.ceil((low + high) / 2);
-    const candidate = `${body.slice(0, mid)}${notice}`;
-    const url = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(candidate)}`;
-    if (url.length <= MAX_MAILTO_LENGTH) {
-      low = mid;
-    } else {
-      high = mid - 1;
-    }
-  }
-  const safeBody = `${body.slice(0, low)}${notice}`;
-  return {
-    href: `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(safeBody)}`,
-    truncated: true,
-  };
-}
 
 export default function EnquiryForm() {
   const [searchParams] = useSearchParams();
@@ -105,41 +62,16 @@ export default function EnquiryForm() {
     }
   }
 
-  function validate(): FieldErrors {
-    const nextErrors: FieldErrors = {};
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedPhone = phone.trim();
-    const trimmedSubject = subject.trim();
-    const trimmedMessage = message.trim();
-
-    if (trimmedName.length < 2) {
-      nextErrors.name = "Please enter your full name (at least 2 characters).";
-    }
-    if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      nextErrors.email = "Please enter a valid email address (for example, name@company.com).";
-    }
-    if (trimmedPhone) {
-      const digits = trimmedPhone.replace(/\D/g, "");
-      if (!PHONE_CHAR_PATTERN.test(trimmedPhone) || digits.length < 7 || digits.length > 15) {
-        nextErrors.phone = "Please enter a valid phone number (7 to 15 digits) or leave this blank.";
-      }
-    }
-    if (!enquiryTypes.includes(enquiryType)) {
-      nextErrors.enquiryType = "Please select a valid enquiry type.";
-    }
-    if (!trimmedSubject) {
-      nextErrors.subject = "Please enter a subject for your enquiry.";
-    }
-    if (trimmedMessage.length < 5) {
-      nextErrors.message = "Please enter your requirements (at least 5 characters).";
-    }
-    return nextErrors;
-  }
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const nextErrors = validate();
+    const nextErrors = validateEnquiry({
+      name,
+      email,
+      phone,
+      enquiryType,
+      subject,
+      message,
+    });
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setPreparedDraft(null);

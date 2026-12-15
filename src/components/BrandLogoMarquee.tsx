@@ -34,7 +34,7 @@ const brandNameOverrides: Record<string, string> = {
   fortinet: "Fortinet",
   godrej: "Godrej",
   h3c: "H3C",
-  "hewlwtt packard": "Hewlett Packard",
+  "hewlwtt packard": "Hewlett Packard Enterprise",
   hid: "HID",
   hikvision: "Hikvision",
   hillstone: "Hillstone Networks",
@@ -101,6 +101,7 @@ function LogoSet({ hidden = false }: { hidden?: boolean }) {
             alt={hidden ? "" : logo.name}
             loading="eager"
             decoding="async"
+            fetchPriority="low"
             ref={applyOpticalSize}
             onLoad={(event) => applyOpticalSize(event.currentTarget)}
           />

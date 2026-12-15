@@ -18,7 +18,7 @@ export default function ServicesPage() {
             <h1>Technology expertise for day-to-day operations and infrastructure.</h1>
             <p>
               Explore the IT products, technical support and enterprise
-              services documented in the Varun Systems company profile.
+              services provided by Varun Systems.
             </p>
           </div>
           <figure className="service-page-visual">
@@ -39,7 +39,7 @@ export default function ServicesPage() {
         <div className="container">
           <SectionHeading
             title="Explore our areas of expertise."
-            body="Each service page describes the capabilities listed in the company profile. Actual scope can be discussed for your organization’s requirements."
+            body="Each service page outlines our core capabilities. Scope and service levels can be tailored to your organization’s requirements."
           />
           <div className="service-grid service-grid--page">
             {services.map((service) => (

@@ -11,7 +11,6 @@ export default function ProductCard({
     <Link
       className="product-card"
       to={`/contact?type=Product%20Enquiry&category=${encodeURIComponent(product.name)}&subject=${encodeURIComponent(`Product enquiry: ${product.name}`)}`}
-      aria-label={`Enquire about ${product.name}`}
     >
       <div className="product-card__visual">
         <img src={productImage(product)} alt="" loading="lazy" />

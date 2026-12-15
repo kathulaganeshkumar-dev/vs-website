@@ -170,6 +170,15 @@ export default function Carousel({ label, children, autoPlayMs }: CarouselProps)
           setHasKeyboardFocus(false);
         }
       }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          move(-1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          move(1);
+        }
+      }}
     >
       <div className="carousel__arrows">
         <button className="carousel__control" type="button" onClick={() => move(-1)} aria-label={`Previous ${label} slide`}>
@@ -179,7 +188,7 @@ export default function Carousel({ label, children, autoPlayMs }: CarouselProps)
           <ArrowRight size={18} aria-hidden="true" />
         </button>
       </div>
-      <div className="carousel__track" ref={trackRef}>
+      <div className="carousel__track" ref={trackRef} tabIndex={0} aria-label={`${label} items`}>
         {slides.map(({ child, index, key, clone }) => (
           <div
             className="carousel__slide"

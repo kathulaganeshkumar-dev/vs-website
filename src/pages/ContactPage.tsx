@@ -16,7 +16,15 @@ export default function ContactPage() {
           <div className="page-hero__copy">
             <h1>Discuss your technologies and infrastructure requirements.</h1>
           </div>
-          <figure className="contact-page__visual" role="img" aria-label="Varun Systems professionals collaborating on technology infrastructure" />
+          <figure className="contact-page__visual">
+            <img
+              src="/images/team-workspace.webp"
+              alt="Varun Systems professionals collaborating on technology infrastructure"
+              width="1280"
+              height="720"
+              fetchPriority="high"
+            />
+          </figure>
         </div>
       </section>
 
@@ -26,8 +34,8 @@ export default function ContactPage() {
             <p className="eyebrow">Contact details</p>
             <h2>Speak directly with our team.</h2>
             <p className="contact-info__intro">
-              Use the confirmed Varun Systems contact details below for
-              enquiries and quotations.
+              Reach Varun Systems directly using the Hyderabad office, email, or
+              phone details below for enquiries and quotations.
             </p>
             <div className="contact-info__items">
               <div className="contact-info__item">
@@ -72,8 +80,8 @@ export default function ContactPage() {
               </div>
             </div>
             <p className="contact-info__note">
-              The address and email above use the latest company profile and
-              confirmed project details.
+              Serving government, institutional, commercial and industrial
+              clients across Hyderabad and Telangana.
             </p>
           </aside>
           <EnquiryForm />

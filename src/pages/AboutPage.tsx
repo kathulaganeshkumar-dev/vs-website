@@ -98,7 +98,7 @@ export default function AboutPage() {
             <p className="eyebrow">Sectors</p>
             <h2>Serving a diverse range of organizational environments.</h2>
             <p>
-              The company profile lists public organizations, educational and
+              Varun Systems supports public organizations, educational and
               healthcare facilities, corporate offices, manufacturing and
               service-sector environments.
             </p>

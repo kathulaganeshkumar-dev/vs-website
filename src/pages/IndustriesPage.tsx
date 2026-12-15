@@ -8,15 +8,16 @@ export default function IndustriesPage() {
     <>
       <Seo
         title="Industries We Serve | Varun Systems"
-        description="Explore the public, corporate, healthcare, education, manufacturing, infrastructure and service sectors listed in the Varun Systems company profile."
+        description="Explore the public, corporate, healthcare, education, manufacturing, infrastructure and service sectors served by Varun Systems."
       />
       <section className="page-hero page-hero--simple page-hero--industries">
         <div className="container page-hero__inner">
           <div className="page-hero__copy">
             <h1>Technology support across varied sectors.</h1>
             <p>
-              The Varun Systems company profile lists public, private,
-              manufacturing, infrastructure and service-sector environments.
+              Varun Systems delivers IT products and technical support across
+              public, private, manufacturing, infrastructure and service-sector
+              environments.
             </p>
           </div>
         </div>

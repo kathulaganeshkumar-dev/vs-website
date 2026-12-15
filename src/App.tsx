@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy, useEffect, useRef } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
@@ -13,11 +13,19 @@ const ProductsPage = lazy(() => import("./pages/ProductsPage"));
 const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 
+function normalizePathname(pathname: string) {
+  if (pathname.length > 1) {
+    return pathname.replace(/\/+$/, "") || "/";
+  }
+  return pathname;
+}
+
 function RouteEffects() {
   const location = useLocation();
+  const prevPathRef = useRef<string | null>(null);
 
   useEffect(() => {
-    const path = location.pathname;
+    const path = normalizePathname(location.pathname);
     const service = path.startsWith("/services/")
       ? getService(path.split("/").at(-1))
       : undefined;
@@ -45,7 +53,7 @@ function RouteEffects() {
       "/industries": {
         title: "Industries We Serve | Varun Systems",
         description:
-          "Explore the public, corporate, healthcare, education, manufacturing, infrastructure and service sectors listed in the Varun Systems company profile.",
+          "Explore the public, corporate, healthcare, education, manufacturing, infrastructure and service sectors served by Varun Systems.",
       },
       "/contact": {
         title: "Contact Varun Systems | Corporate Enquiries",
@@ -101,9 +109,20 @@ function RouteEffects() {
       robotsMeta.remove();
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    document.getElementById("main-content")?.focus({ preventScroll: true });
-  }, [location.pathname]);
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: "auto", block: "nearest", inline: "start" });
+      }
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+
+    if (prevPathRef.current !== null && prevPathRef.current !== path) {
+      document.getElementById("main-content")?.focus({ preventScroll: true });
+    }
+    prevPathRef.current = path;
+  }, [location.pathname, location.hash]);
 
   return null;
 }
@@ -116,7 +135,7 @@ function SiteLayout() {
       </a>
       <SiteHeader />
       <main id="main-content" className="site-main" tabIndex={-1}>
-        <Suspense fallback={null}>
+        <Suspense fallback={<div className="route-fallback" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />

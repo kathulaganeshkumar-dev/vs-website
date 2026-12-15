@@ -35,7 +35,7 @@ export const services: Service[] = [
     description:
       "Computing, print, power, network and interactive equipment for organizational environments.",
     introduction:
-      "Varun Systems supplies a broad range of IT equipment described in the company profile. Enquiries can be tailored to the products and quantities an organization needs.",
+      "Varun Systems supplies a broad range of IT equipment across computing, print, power and networking categories. Enquiries can be tailored to the products and quantities your organization needs.",
     capabilities: [
       "Desktop computers, laptops, servers and workstations",
       "Printers, copiers and scanners",
@@ -53,7 +53,7 @@ export const services: Service[] = [
     description:
       "Hardware maintenance, troubleshooting and repair support across common business equipment.",
     introduction:
-      "The company profile describes maintenance and repair for computers and related equipment, together with software troubleshooting and remote support.",
+      "Varun Systems provides maintenance and repair for computers and related equipment, together with software troubleshooting and remote support.",
     capabilities: [
       "Desktop, laptop and server maintenance and repair",
       "Printer, scanner, monitor and UPS repair",
@@ -73,7 +73,7 @@ export const services: Service[] = [
     description:
       "Structured cabling, wireless access, configuration and ongoing network support.",
     introduction:
-      "Varun Systems' profile outlines wired and wireless network installations, LAN, MAN and WAN configuration, and support for network infrastructure.",
+      "Varun Systems delivers wired and wireless network installations, LAN, MAN and WAN configuration, and ongoing support for network infrastructure.",
     capabilities: [
       "Wired networks using CAT5e and CAT6 cabling",
       "Wireless networks and Wi-Fi access points",
@@ -94,7 +94,7 @@ export const services: Service[] = [
     description:
       "Ongoing technical maintenance across computer, network, print and power equipment.",
     introduction:
-      "The company profile describes AMC support for organizational environments, with maintenance across computer systems and selected IT infrastructure.",
+      "Varun Systems offers Annual Maintenance Contracts (AMC) for organizational environments, covering computer systems and core IT infrastructure.",
     capabilities: [
       "Computer, desktop and laptop maintenance",
       "Server and LAN maintenance",
@@ -112,7 +112,7 @@ export const services: Service[] = [
     description:
       "LAN and WAN solutions to connect devices and locations within an organization.",
     introduction:
-      "Varun Systems describes experience in the design, installation and maintenance of LAN and WAN networks, with support for connected devices and infrastructure.",
+      "Varun Systems provides design, installation and maintenance of LAN and WAN networks, with ongoing support for connected devices and infrastructure.",
     capabilities: [
       "Local Area Network (LAN) solutions",
       "Wide Area Network (WAN) solutions",
@@ -130,7 +130,7 @@ export const services: Service[] = [
     description:
       "Surveillance equipment and installation support for business environments.",
     introduction:
-      "The company profile includes CCTV solutions built around HD and IP cameras, with DVR- and NVR-based systems.",
+      "Varun Systems provides CCTV surveillance solutions built around HD and IP cameras, with DVR- and NVR-based recording systems.",
     capabilities: [
       "HD CCTV cameras",
       "IP CCTV cameras",
@@ -149,7 +149,7 @@ export const services: Service[] = [
     description:
       "Enterprise fire detection and public address equipment for safety and communication needs.",
     introduction:
-      "Varun Systems' profile lists enterprise fire alarm detection and public address systems as part of its service offering.",
+      "Varun Systems provides enterprise fire alarm detection and public address systems for workplace safety and facility communication.",
     capabilities: [
       "Enterprise fire alarm detection systems",
       "Public Address (PA) systems",
@@ -166,7 +166,7 @@ export const services: Service[] = [
     description:
       "Attendance and access-control equipment for managing access to organizational premises.",
     introduction:
-      "The company profile describes biometric time and attendance systems and related access-control equipment.",
+      "Varun Systems supplies and supports biometric time and attendance systems and related access-control equipment.",
     capabilities: [
       "Biometric attendance systems",
       "Access-control systems",
@@ -182,7 +182,7 @@ export const services: Service[] = [
     description:
       "Cloud assessment, migration and infrastructure management support.",
     introduction:
-      "The company profile describes cloud services that help organizations plan, migrate and manage cloud infrastructure.",
+      "Varun Systems delivers cloud services that help organizations plan, migrate and manage cloud and hybrid infrastructure.",
     capabilities: [
       "Cloud infrastructure assessment",
       "Cloud migration support",
@@ -200,7 +200,7 @@ export const services: Service[] = [
     description:
       "Server infrastructure and storage support for organizational IT environments.",
     introduction:
-      "Varun Systems' profile outlines server management and storage solutions, alongside related networking and infrastructure capabilities.",
+      "Varun Systems provides server management and storage solutions alongside related networking and infrastructure capabilities.",
     capabilities: [
       "Server infrastructure and server management",
       "Storage solutions and storage consolidation",
@@ -219,7 +219,7 @@ export const services: Service[] = [
     description:
       "Interactive display equipment for learning, presentations and meetings.",
     introduction:
-      "The company profile presents interactive panels for classroom and professional environments, including learning and presentation use cases.",
+      "Varun Systems supplies interactive panels for classroom and professional environments, supporting learning, presentations and meetings.",
     capabilities: [
       "Educational and classroom applications",
       "Presentation and meeting applications",
@@ -234,7 +234,7 @@ export const services: Service[] = [
     description:
       "Display, audio and conferencing systems for learning, meetings and collaboration.",
     introduction:
-      "The newer company profile groups interactive flat panels, video conferencing, professional audio, public address and meeting-room solutions under enterprise AV and collaboration.",
+      "Varun Systems provides interactive flat panels, video conferencing, professional audio, public address and meeting-room solutions for enterprise AV and collaboration.",
     capabilities: [
       "Interactive flat panel displays",
       "Video conferencing systems",
@@ -256,7 +256,7 @@ export const services: Service[] = [
     description:
       "Server-room infrastructure and power equipment for organizational environments.",
     introduction:
-      "The newer company profile lists server racks, UPS systems, power distribution units and data-center infrastructure alongside its server and storage capabilities.",
+      "Varun Systems supplies server racks, UPS systems, power distribution units and data-center infrastructure alongside server and storage capabilities.",
     capabilities: [
       "Server racks",
       "UPS systems",
@@ -274,7 +274,7 @@ export const services: Service[] = [
     description:
       "Skilled workforce supply enquiries shaped around an organization's requirements.",
     introduction:
-      "The company profile describes manpower supply and screening for skilled workforce requirements.",
+      "Varun Systems provides manpower supply and screening for skilled workforce requirements across technical and operational roles.",
     capabilities: [
       "Manpower supply enquiries",
       "Skilled workforce requirements",
@@ -289,10 +289,10 @@ export const services: Service[] = [
     description:
       "Supply, service and maintenance support for printers, copiers and UPS systems.",
     introduction:
-      "Varun Systems' company profile includes printer and copier supply and services, alongside UPS supply, installation, troubleshooting and repair support.",
+      "Varun Systems provides printer and copier supply and servicing, alongside UPS supply, installation, troubleshooting and repair support.",
     capabilities: [
       "Printer supply, repair and maintenance",
-      "Printer servicing, including chip-level work described in the profile",
+      "Printer servicing, including component- and chip-level repair",
       "UPS supply, installation and repair enquiries",
       "Support for single- and three-phase UPS systems",
     ],

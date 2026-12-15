@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const SERVICE_SLUGS = [
@@ -31,10 +32,11 @@ const ALL_ROUTES = [
 test("all 22 routes render cleanly with single H1, single description meta, and no overflow", async ({
   page,
 }) => {
+  test.setTimeout(60_000);
   const pageErrors: string[] = [];
   page.on("pageerror", (err) => pageErrors.push(String(err)));
 
-  for (const route of [...ALL_ROUTES, "/nonexistent-route-check"]) {
+  for (const route of [...ALL_ROUTES, "/about/", "/services/cctv-and-surveillance/", "/nonexistent-route-check"]) {
     await page.goto(route);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toBeVisible();
@@ -150,7 +152,7 @@ test("clicking individual scope-of-work cards opens prefilled enquiry and prepar
 }) => {
   // 1. 2-item grid layout (Interactive Panels)
   await page.goto("/services/interactive-panels");
-  await page.getByRole("link", { name: "Enquire about Educational and classroom applications" }).click();
+  await page.getByRole("link", { name: /Educational and classroom applications/i }).click();
   await expect(page).toHaveURL(/\/contact\?type=Service%20Enquiry/);
   await expect(page.locator("#enquiry-type")).toHaveValue("Service Enquiry");
   await expect(page.locator("#enquiry-category")).toHaveValue("Interactive Panels");
@@ -303,4 +305,29 @@ test("hero slideshow cycles crisply without pause overlay and brand marquee scro
   expect(marqueeState.overflowX).toBe("hidden");
   expect(marqueeState.hasScrollbar).toBe(false);
   expect(marqueeState.animation).toContain("90s linear infinite");
+});
+
+test("skip link receives initial Tab focus, Google Fonts stylesheet is active, and axe WCAG 2.2 AA passes", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".skip-link")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
+
+  const loadedFonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...new Set([...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family))];
+  });
+  expect(loadedFonts).toEqual(expect.arrayContaining(["Lexend", "Source Sans 3"]));
+
+  for (const route of ["/", "/about", "/services", "/services/interactive-panels", "/products", "/industries", "/contact"]) {
+    await page.goto(route, { waitUntil: "networkidle" });
+    const axe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(axe.violations, `axe violations on ${route}`).toEqual([]);
+  }
 });

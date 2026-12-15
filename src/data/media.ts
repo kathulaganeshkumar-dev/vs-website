@@ -231,7 +231,7 @@ export function productImage(product: Product) {
     "network-equipment": networkImage,
     "hd-and-ip-cctv-cameras": "/images/cctv-systems.webp",
     "dvr-and-nvr-systems": "/images/dvr-and-nvr-systems.jpg",
-    "biometric-attendance-systems": "/images/biometric-attendance-systems.png",
+    "biometric-attendance-systems": "/images/biometric-attendance-systems.webp",
     "access-control-equipment": "/images/access-control-equipment.jpg",
     "fire-alarm-equipment": "/images/fire-alarm-equipment.jpg",
     "public-address-equipment": "/images/public-address-equipment.jpg",
@@ -239,11 +239,11 @@ export function productImage(product: Product) {
     "video-conferencing-systems": "/images/video-conferencing-systems.jpg",
     "professional-audio-systems": "/images/professional-audio-systems.jpg",
     "video-door-phones": "/images/video-door-phones.jpg",
-    "server-racks": infrastructureImage,
+    "server-racks": "/images/related-server-storage.jpg",
     "power-distribution-units": "/images/power-distribution-units.jpg",
-    "data-center-infrastructure": infrastructureImage,
+    "data-center-infrastructure": "/images/data-center-infrastructure-hall.jpg",
     "software-licensing": "/images/software-licensing.jpg",
-    tablets: "/images/tablet-pcs.png",
+    tablets: "/images/tablet-pcs.webp",
   };
   if (images[product.slug]) return images[product.slug];
   switch (product.category) {

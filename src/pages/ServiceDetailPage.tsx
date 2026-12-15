@@ -74,7 +74,6 @@ export default function ServiceDetailPage() {
                   className="scope-slide scope-slide--link"
                   key={capability}
                   to={`/contact?type=Service%20Enquiry&category=${encodeURIComponent(service.title)}&subject=${encodeURIComponent(`${service.title} — ${capability}`)}`}
-                  aria-label={`Enquire about ${capability}`}
                 >
                   <img src={serviceCapabilityImage(service, capability)} alt="" loading="lazy" />
                   <div className="scope-slide__content">

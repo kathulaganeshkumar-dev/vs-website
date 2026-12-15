@@ -38,7 +38,7 @@ const strengths = [
   },
   {
     title: "Designed for varied operating environments",
-    copy: "The company profile identifies public administration, education, healthcare, corporate, manufacturing and service-sector requirements.",
+    copy: "Supporting public administration, education, healthcare, corporate, manufacturing and service-sector technology environments.",
     image: "/images/team-workspace.webp",
   },
   {
@@ -81,7 +81,7 @@ export default function HomePage() {
               src={src}
               alt=""
               className={`hero__slide${index === activeSlide ? " hero__slide--active" : ""}`}
-              loading={index <= 1 ? "eager" : "lazy"}
+              loading={index === 0 ? "eager" : "lazy"}
               decoding="async"
               fetchPriority={index === 0 ? "high" : "auto"}
             />
@@ -159,7 +159,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow="Industries we serve"
               title="Different sectors. Practical technology needs."
-              body="The company profile lists a broad range of public, private and service-sector environments."
+              body="Supporting technology requirements across a broad range of public, private and service-sector environments."
             />
           </div>
           <Carousel label="Industries served" autoPlayMs={4000}>
@@ -230,14 +230,11 @@ export default function HomePage() {
             </div>
             <div>
               <Phone size={18} aria-hidden="true" />
-              <p>
-                {company.phones.map((phone, index) => (
-                  <span key={phone}>
-                    {index > 0 && <br />}
-                    <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
-                  </span>
+              <div className="contact-band__phones">
+                {company.phones.map((phone) => (
+                  <a key={phone} href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
                 ))}
-              </p>
+              </div>
             </div>
             <Link className="text-link text-link--light" to="/contact">
               Full contact details <ArrowUpRight size={16} aria-hidden="true" />
